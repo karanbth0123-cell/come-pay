@@ -81,6 +81,13 @@ button{
 <script type="module">
 
 import { initializeApp }
+ import {
+  getFirestore,
+  doc,
+  getDoc,
+  setDoc,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
 from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
 
 import {
@@ -102,7 +109,7 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
-
+const db = getFirestore(app);
 const $ = id => document.getElementById(id);
 
 let signupMode = true;
@@ -152,7 +159,31 @@ $("loginBtn").onclick = async () => {
 
 $("logoutBtn").onclick = () => signOut(auth);
 
-onAuthStateChanged(auth,user => {
+onAuthStateChanged(auth, async user => {
+  if (user) {
+    try {
+      const profileRef = doc(db, "users", user.uid);
+      const profileSnap = await getDoc(profileRef);
+
+      if (!profileSnap.exists()) {
+        await setDoc(profileRef, {
+          name: user.displayName || "COME PAY User",
+          email: user.email || "",
+          createdAt: serverTimestamp()
+        });
+      }
+    } catch (error) {
+      $("message").innerText = error.message;
+    }
+
+    $("authBox").classList.add("hidden");
+    $("dashboard").classList.remove("hidden");
+    $("userEmail").innerText = user.email;
+  } else {
+    $("dashboard").classList.add("hidden");
+    $("authBox").classList.remove("hidden");
+  }
+});
  if(user) {
   $("authBox").classList.add("hidden");
   $("dashboard").classList.remove("hidden");
