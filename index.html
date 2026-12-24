@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COME PAY</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#100d19;
+ color:white;
+}
+header{
+ background:#211536;
+ padding:25px 20px;
+ border-bottom:1px solid #49316b;
+}
+header h1{color:#bd83ff;margin:0}
+header p{color:#c5b5d9}
+.container{padding:20px}
+.card{
+ background:#211a30;
+ padding:20px;
+ border-radius:16px;
+ margin-bottom:18px;
+ border:1px solid #49316b;
+}
+.balance{
+ background:linear-gradient(135deg,#7839d8,#a65bfa);
+ border:0;
+}
+.balance h2{font-size:32px}
+button{
+ background:#9c55ed;
+ color:white;
+ border:0;
+ padding:13px 18px;
+ border-radius:9px;
+ font-size:15px;
+ cursor:pointer;
+}
+.task{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+}
+.task p{color:#c5b5d9}
+.small{color:#b9a7d1;font-size:13px}
+footer{
+ text-align:center;
+ padding:25px;
+ color:#9886ae;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>COME PAY</h1>
+<p>Complete Tasks • Collect Demo Coins</p>
+</header>
+
+<div class="container">
+
+<div class="card balance">
+<p>YOUR DEMO BALANCE</p>
+<h2><span id="coins">0</span> Coins</h2>
+<p>Demo coins have no cash value.</p>
+</div>
+
+<div class="card">
+<h3>👤 My Account</h3>
+<p>Welcome to COME PAY!</p>
+</div>
+
+<h2>📋 Available Tasks</h2>
+
+<div class="card task">
+<div>
+<h3>Task 1</h3>
+<p>Visit the demo task</p>
+</div>
+<button onclick="complete(100,'task1')">Collect 100</button>
+</div>
+
+<div class="card task">
+<div>
+<h3>Task 2</h3>
+<p>Explore the website</p>
+</div>
+<button onclick="complete(200,'task2')">Collect 200</button>
+</div>
+
+<div class="card task">
+<div>
+<h3>Task 3</h3>
+<p>Complete the demo activity</p>
+</div>
+<button onclick="complete(500,'task3')">Collect 500</button>
+</div>
+
+<div class="card">
+<h3>💰 Coin Information</h3>
+<p>100 Demo Coins</p>
+<p>500 Demo Coins</p>
+<p>1000 Demo Coins</p>
+<p class="small">These are demonstration points, not withdrawable money.</p>
+</div>
+
+<div class="card">
+<h3>💳 Payment Section</h3>
+<p>Payment feature coming soon.</p>
+<p class="small">No real payments or withdrawals are enabled.</p>
+</div>
+
+</div>
+
+<footer>
+© 2026 COME PAY
+</footer>
+
+<script>
+let coins=Number(localStorage.getItem('coins')||0);
+
+function update(){
+ document.getElementById('coins').innerText=coins;
+}
+
+function complete(amount,id){
+ if(localStorage.getItem(id)){
+  alert("Task already completed!");
+  return;
+ }
+ coins+=amount;
+ localStorage.setItem('coins',coins);
+ localStorage.setItem(id,'done');
+ update();
+ alert(amount+" demo coins added!");
+}
+update();
+</script>
+
+</body>
+</html>
