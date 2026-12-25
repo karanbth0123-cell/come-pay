@@ -1,77 +1,93 @@
 <!DOCTYPE html><html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pay Zone</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f3f8f5;font-family:Arial;color:#222}
-.header{background:#079653;color:white;padding:25px;text-align:center}
-.header h1{margin:0;font-size:28px}
-.container{max-width:420px;margin:25px auto;padding:20px}
-.card{background:white;padding:25px;border-radius:15px;box-shadow:0 3px 15px #ddd}
-h2{text-align:center;color:#079653}
-input{width:100%;padding:14px;margin:10px 0;border:1px solid #ddd;border-radius:8px;font-size:16px}
-button{width:100%;padding:14px;background:#079653;color:white;border:0;border-radius:8px;font-size:17px;margin-top:12px}
-.link{text-align:center;color:#079653;margin-top:20px}
+body{margin:0;background:#f2f7f4;font-family:Arial,sans-serif;color:#222}
+header{background:#078b50;color:white;text-align:center;padding:25px;font-size:27px;font-weight:bold}
+.container{max-width:420px;margin:30px auto;padding:15px}
+.card{background:white;padding:25px;border-radius:14px;box-shadow:0 3px 15px #ddd}
+h2{text-align:center;color:#078b50}
+input{width:100%;padding:14px;margin:9px 0;border:1px solid #ddd;border-radius:8px;font-size:15px}
+button{width:100%;padding:14px;border:0;border-radius:8px;background:#078b50;color:white;font-size:16px;margin-top:12px}
+a{color:#078b50;text-decoration:none}
+.links{display:flex;justify-content:space-between;margin-top:15px;font-size:14px}
+.agree{font-size:13px;display:flex;align-items:flex-start;gap:8px;margin-top:15px}
+.agree input{width:auto;margin:2px}
 .hidden{display:none}
-.balance{background:#079653;color:white;padding:25px;border-radius:15px;text-align:center}
-.menu{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
-.menu button{background:white;color:#079653;border:1px solid #079653}
 </style>
 </head>
-<body><div class="header">
-<h1>💚 PAY ZONE</h1>
-<p>Welcome to Pay Zone</p>
-</div><div class="container">
-<div class="card" id="login">
-<h2>Login / Register</h2>
-<p>Enter your mobile number</p>
-<input id="mobile" type="tel" maxlength="10" placeholder="Mobile Number">
-<button onclick="sendOTP()">Send OTP</button>
-<div id="otpbox" class="hidden">
-<input id="otp" maxlength="6" placeholder="Enter OTP">
-<button onclick="verifyOTP()">Verify & Login</button>
+<body><header>💚 PAY ZONE</header><div class="container"><div class="card" id="login">
+<h2>Welcome Back</h2>
+<p>Login to your account</p><input id="loginMobile" type="tel" maxlength="10" placeholder="Mobile Number">
+<input id="loginPass" type="password" placeholder="Password"><label class="agree">
+<input type="checkbox" id="privacy">
+<span>I agree to the <a href="#" onclick="showPage('terms');return false">User Privacy Agreement & Terms</a></span>
+</label><button onclick="login()">LOGIN</button>
+
+<div class="links">
+<a href="#" onclick="showPage('register')">Register Now</a>
+<a href="#" onclick="showPage('forgot')">Forgot Password?</a>
 </div>
-<p class="link">Safe & Secure Login</p>
-</div><div id="dashboard" class="hidden">
-<div class="balance">
-<h2 style="color:white">My Wallet</h2>
-<h1>₹ 0.00</h1>
-<p>Available Balance</p>
-</div>
-<div class="menu">
-<button onclick="alert('Payment service coming soon')">💰 Deposit</button>
-<button onclick="alert('Withdrawal service coming soon')">🏦 Withdraw</button>
-<button onclick="alert('Coming Soon')">🎁 Rewards</button>
-<button onclick="alert('Coming Soon')">👥 My Team</button>
-<button onclick="alert('Coming Soon')">📊 Income</button>
-<button onclick="alert('Coming Soon')">👤 Profile</button>
-</div>
-<button onclick="logout()">Logout</button>
-</div>
-</div><script>
-let demoOTP="";
-function sendOTP(){
-let m=document.getElementById("mobile").value;
-if(!/^[6-9][0-9]{9}$/.test(m)){
-alert("Enter valid mobile number");
-return;
+</div><div class="card hidden" id="register">
+<h2>Create Account</h2>
+<input id="regMobile" maxlength="10" placeholder="Mobile Number">
+<input id="regPass" type="password" placeholder="Create Password">
+<input id="regConfirm" type="password" placeholder="Confirm Password">
+<label class="agree"><input type="checkbox" id="regPrivacy"><span>I accept the User Privacy Agreement and Terms.</span></label>
+<button onclick="register()">REGISTER</button>
+<p style="text-align:center"><a href="#" onclick="showPage('login')">Back to Login</a></p>
+</div><div class="card hidden" id="forgot">
+<h2>Forgot Password</h2>
+<input id="forgotMobile" maxlength="10" placeholder="Registered Mobile Number">
+<input id="newPass" type="password" placeholder="New Password">
+<button onclick="resetPassword()">RESET PASSWORD</button>
+<p style="text-align:center"><a href="#" onclick="showPage('login')">Back to Login</a></p>
+</div><div class="card hidden" id="terms">
+<h2>User Privacy Agreement</h2>
+<p>Pay Zone respects your privacy. Your personal information should be protected and used only for account-related purposes.</p>
+<h3>Terms & Conditions</h3>
+<p>Users must provide correct information and keep their passwords secure. Do not share your login details with anyone.</p>
+<p>Payment features will be available only after secure payment integration.</p>
+<button onclick="showPage('login')">BACK</button>
+</div><div class="card hidden" id="dashboard">
+<h2>Welcome to Pay Zone!</h2>
+<p style="text-align:center">Login successful.</p>
+<button onclick="logout()">LOGOUT</button>
+</div></div><script>
+function showPage(id){
+document.querySelectorAll('.card').forEach(x=>x.classList.add('hidden'));
+document.getElementById(id).classList.remove('hidden');
 }
-demoOTP=String(Math.floor(100000+Math.random()*900000));
-document.getElementById("otpbox").classList.remove("hidden");
-alert("Demo OTP: "+demoOTP);
+function validMobile(m){return /^[6-9][0-9]{9}$/.test(m);}
+function register(){
+let m=regMobile.value,p=regPass.value,c=regConfirm.value;
+if(!validMobile(m))return alert("Enter valid mobile number");
+if(p.length<6)return alert("Password must be at least 6 characters");
+if(p!==c)return alert("Passwords do not match");
+if(!regPrivacy.checked)return alert("Accept the agreement first");
+localStorage.setItem("pz_"+m,p);
+alert("Demo registration successful. Real OTP verification is not active.");
+showPage('login');
 }
-function verifyOTP(){
-if(document.getElementById("otp").value===demoOTP && demoOTP!==""){
-document.getElementById("login").classList.add("hidden");
-document.getElementById("dashboard").classList.remove("hidden");
-}else alert("Incorrect OTP");
+function login(){
+let m=loginMobile.value,p=loginPass.value;
+if(!validMobile(m))return alert("Enter valid mobile number");
+if(!privacy.checked)return alert("Please accept the privacy agreement");
+if(localStorage.getItem("pz_"+m)!==p || !p)return alert("Incorrect mobile number or password");
+showPage('dashboard');
 }
-function logout(){
-document.getElementById("dashboard").classList.add("hidden");
-document.getElementById("login").classList.remove("hidden");
-document.getElementById("otpbox").classList.add("hidden");
+function resetPassword(){
+let m=forgotMobile.value,p=newPass.value;
+if(!validMobile(m))return alert("Enter valid mobile number");
+if(p.length<6)return alert("Password must be at least 6 characters");
+if(!localStorage.getItem("pz_"+m))return alert("Account not found on this device");
+localStorage.setItem("pz_"+m,p);
+alert("Demo password changed. Real OTP verification is not active.");
+showPage('login');
 }
+function logout(){showPage('login');}
 </script></body>
 </html>
