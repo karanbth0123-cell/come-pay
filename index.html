@@ -1102,12 +1102,25 @@ document.getElementById("savedBankDetails").innerHTML=
 function requestWithdraw(){
 let amount=Number(document.getElementById("withdrawAmount").value);
 
+let bank=JSON.parse(localStorage.getItem("bankDetails")||"null");
+
+if(!bank){
+alert("Please add your bank account first.");
+return;
+}
+
 if(amount<=0){
 alert("Enter valid amount");
 return;
 }
 
-alert("Demo only: withdrawal request submitted for admin verification.");
+alert(
+"Withdrawal Request Submitted!\n"+
+"Amount: ₹"+amount+"\n"+
+"Bank: "+bank.bankName+"\n"+
+"Account Holder: "+bank.accountName+"\n"+
+"Admin verification required."
+);
 }
 </script>
 </body>
