@@ -700,6 +700,52 @@ Pending
 <button onclick="coming('Order Details')">View Details</button>
 </div>
 
+</div><div id="payChoice" class="pay-choice hidden">
+
+<h1 id="payHeading">Choose your payment</h1>
+
+<div class="pay-tabs">
+<button id="personalBtn" class="selected"
+onclick="selectType('Personal',this)">Personal</button>
+
+<button id="businessBtn"
+onclick="selectType('Business',this)">Business</button>
+</div>
+
+<div id="methodList">
+
+<div class="method-card">
+<div>🟠 Freecharge <small>Binding Bonus</small></div>
+</div>
+
+<div class="method-card">
+<div>🟣 PhonePe <small>Binding Bonus</small></div>
+</div>
+
+<div class="method-card">
+<div>🔵 Mobikwik <small>Payin 501 - 100000</small></div>
+</div>
+
+<div class="method-card">
+<div>🟢 Navi <small>Payin 50 - 2000</small></div>
+</div>
+
+<div class="method-card">
+<div>MoneyView <small>Payin 50 - 1000</small></div>
+</div>
+
+<div class="method-card">Paytm</div>
+
+<div class="method-card">IndusPay</div>
+
+<div class="method-card">SuperMoney</div>
+
+</div>
+
+<button class="sure-btn" onclick="confirmMethod()">Sure</button>
+
+<button onclick="closePayChoice()">Back</button>
+
 </div>
 <!-- BOTTOM NAVIGATION -->
 
