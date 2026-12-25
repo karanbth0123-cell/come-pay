@@ -1,36 +1,65 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html><html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#087b48"><title>Pay Zone</title><link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pay Zone</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f4f9;font-family:Arial,sans-serif}
+header{background:#102b63;color:white;padding:22px;text-align:center;font-size:25px;font-weight:bold}
+.box{background:white;width:90%;max-width:400px;margin:35px auto;padding:25px;border-radius:15px;box-shadow:0 3px 15px #ccc}
+h2{text-align:center;color:#102b63}
+input{width:100%;padding:14px;margin:10px 0;border:1px solid #ccc;border-radius:8px;font-size:16px}
+button{width:100%;padding:14px;background:#1458c5;color:white;border:0;border-radius:8px;font-size:17px;margin-top:10px}
+button:active{background:#092d70}
+.hidden{display:none}
+.small{text-align:center;color:#666;font-size:13px}
+</style>
 </head>
-<body>
-<div class="app">
-  <header><div class="brand"><span class="logo">P</span><span>Pay <b>Zone</b></span></div><button class="avatar" id="profileBtn">👤</button></header>
-  <main>
-    <section class="welcome"><div><small>WELCOME BACK</small><h1>Hello, <span id="userName">Guest</span> 👋</h1><p>Your money dashboard</p></div><span class="live">● Demo</span></section>
-    <section class="balance">
-      <div class="balance-top"><span>Available demo balance</span><span>•••</span></div>
-      <div class="amount" id="balance">₹ 1,250.00</div>
-      <div class="balance-bottom"><span>Pay Zone Wallet</span><span>DEMO WALLET</span></div>
-    </section>
-    <section class="quick">
-      <button data-page="deposit"><i>＋</i>Deposit</button><button data-page="withdraw"><i>↗</i>Withdraw</button><button data-page="tasks"><i>✓</i>Tasks</button><button data-page="team"><i>♧</i>Team</button>
-    </section>
-    <section class="section-head"><h2>Services</h2><span>Explore</span></section>
-    <section class="grid">
-      <button data-page="tasks"><b class="tile green">✓</b><span>Daily Tasks</span></button>
-      <button data-page="team"><b class="tile purple">♧</b><span>My Team</span></button>
-      <button data-page="stats"><b class="tile orange">▥</b><span>Statistics</span></button>
-      <button data-page="wallet"><b class="tile blue">▣</b><span>My Wallet</span></button>
-      <button data-page="history"><b class="tile pink">↻</b><span>Transactions</span></button>
-      <button data-page="support"><b class="tile teal">?</b><span>Help & Support</span></button>
-    </section>
-    <section class="section-head"><h2>Latest activity</h2><button class="text-btn" data-page="history">View all</button></section>
-    <div id="activity" class="activity"><div class="empty">No transactions yet. Try a demo action.</div></div>
-  </main>
-  <nav><button class="active" data-page="home">⌂<small>Home</small></button><button data-page="tasks">✓<small>Tasks</small></button><button data-page="team">♧<small>Team</small></button><button data-page="wallet">▣<small>Wallet</small></button><button data-page="profile">☻<small>Profile</small></button></nav>
+<body><header>💳 PAY ZONE</header><div class="box" id="login">
+<h2>Welcome to Pay Zone</h2>
+<p>Login with Mobile Number</p>
+<input type="tel" id="mobile" placeholder="Enter 10 digit mobile number" maxlength="10">
+<button onclick="sendOTP()">Send OTP</button>
+<div id="otpbox" class="hidden">
+<input type="text" id="otp" placeholder="Enter OTP" maxlength="6">
+<button onclick="verifyOTP()">Verify OTP</button>
 </div>
-<div class="modal hidden" id="modal"><div class="dialog"><button class="close" id="close">×</button><div id="modalContent"></div></div></div>
-<script src="app.js"></script>
-</body></html>
+<p class="small" id="msg">Secure Mobile Login</p>
+</div><div class="box hidden" id="dashboard">
+<h2>Welcome 🎉</h2>
+<h3 style="text-align:center">Pay Zone Dashboard</h3>
+<button onclick="alert('Payment service will be added later')">Add Money</button>
+<button onclick="alert('Withdrawal service will be added later')">Withdraw Money</button>
+<button onclick="logout()" style="background:#dc3545">Logout</button>
+</div><script>
+let demoOTP="";
+function sendOTP(){
+let mobile=document.getElementById("mobile").value;
+if(!/^[6-9][0-9]{9}$/.test(mobile)){
+alert("Enter a valid 10 digit mobile number");
+return;
+}
+demoOTP=String(Math.floor(100000+Math.random()*900000));
+document.getElementById("otpbox").classList.remove("hidden");
+document.getElementById("msg").innerText="Demo OTP: "+demoOTP;
+}
+function verifyOTP(){
+let otp=document.getElementById("otp").value;
+if(otp===demoOTP && demoOTP!==""){
+document.getElementById("login").classList.add("hidden");
+document.getElementById("dashboard").classList.remove("hidden");
+}else{
+alert("Wrong OTP");
+}
+}
+function logout(){
+document.getElementById("dashboard").classList.add("hidden");
+document.getElementById("login").classList.remove("hidden");
+document.getElementById("otpbox").classList.add("hidden");
+document.getElementById("mobile").value="";
+document.getElementById("otp").value="";
+demoOTP="";
+}
+</script></body>
+</html>
