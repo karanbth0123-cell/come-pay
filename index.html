@@ -1017,7 +1017,32 @@ page("login");
 window.scrollTo(0,0);
 
 }
+let selectedPaymentType="Personal";
+let selectedPaymentMethod="";
 
+function openPayChoice(type){
+ document.getElementById("dashboard").classList.add("hidden");
+ document.getElementById("paymentPage").classList.add("hidden");
+ document.getElementById("payChoice").classList.remove("hidden");
+ document.getElementById("payHeading").innerText="Choose your "+type+" payment";
+ selectedPaymentType=type;
+ selectedPaymentMethod="";
+}
+
+function selectType(type,btn){
+ selectedPaymentType=type;
+ document.querySelectorAll(".pay-tabs button").forEach(x=>x.classList.remove("selected"));
+ btn.classList.add("selected");
+}
+
+function confirmMethod(){
+ alert("Demo payment selection. Actual payment gateway integration required.");
+}
+
+function closePayChoice(){
+ document.getElementById("payChoice").classList.add("hidden");
+ document.getElementById("dashboard").classList.remove("hidden");
+}
 </script>
 </body>
 </html>
