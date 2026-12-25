@@ -1,199 +1,36 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>COME PAY</title>
-
-<style>
-*{box-sizing:border-box}
-body{
- background:#100d19;
- color:white;
- font-family:Arial;
- margin:0;
- padding:20px;
-}
-.box{
- max-width:400px;
- margin:45px auto;
- background:#211a30;
- padding:25px;
- border-radius:18px;
- border:1px solid #7945ad;
-}
-h1{text-align:center;color:#bd83ff}
-input{
- width:100%;
- padding:14px;
- margin:10px 0;
- border:1px solid #7543a5;
- border-radius:9px;
- background:#130e20;
- color:white;
-}
-button{
- width:100%;
- padding:14px;
- margin-top:12px;
- background:#974bea;
- color:white;
- border:0;
- border-radius:9px;
- font-size:16px;
-}
-.link{
- color:#c18aff;
- text-align:center;
- cursor:pointer;
-}
-.hidden{display:none}
-</style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#087b48"><title>Pay Zone</title><link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-
-<div class="box" id="authBox">
-<h1>COME PAY</h1>
-<h3 id="heading">Create Account</h3>
-
-<input id="name" placeholder="Your Name">
-<input id="email" type="email" placeholder="Email Address">
-<input id="password" type="password" placeholder="Password">
-
-<button id="signupBtn">Create Account</button>
-<button id="loginBtn">Login</button>
-
-<p class="link" id="toggle">Already have an account? Login</p>
-<p id="message"></p>
+<div class="app">
+  <header><div class="brand"><span class="logo">P</span><span>Pay <b>Zone</b></span></div><button class="avatar" id="profileBtn">👤</button></header>
+  <main>
+    <section class="welcome"><div><small>WELCOME BACK</small><h1>Hello, <span id="userName">Guest</span> 👋</h1><p>Your money dashboard</p></div><span class="live">● Demo</span></section>
+    <section class="balance">
+      <div class="balance-top"><span>Available demo balance</span><span>•••</span></div>
+      <div class="amount" id="balance">₹ 1,250.00</div>
+      <div class="balance-bottom"><span>Pay Zone Wallet</span><span>DEMO WALLET</span></div>
+    </section>
+    <section class="quick">
+      <button data-page="deposit"><i>＋</i>Deposit</button><button data-page="withdraw"><i>↗</i>Withdraw</button><button data-page="tasks"><i>✓</i>Tasks</button><button data-page="team"><i>♧</i>Team</button>
+    </section>
+    <section class="section-head"><h2>Services</h2><span>Explore</span></section>
+    <section class="grid">
+      <button data-page="tasks"><b class="tile green">✓</b><span>Daily Tasks</span></button>
+      <button data-page="team"><b class="tile purple">♧</b><span>My Team</span></button>
+      <button data-page="stats"><b class="tile orange">▥</b><span>Statistics</span></button>
+      <button data-page="wallet"><b class="tile blue">▣</b><span>My Wallet</span></button>
+      <button data-page="history"><b class="tile pink">↻</b><span>Transactions</span></button>
+      <button data-page="support"><b class="tile teal">?</b><span>Help & Support</span></button>
+    </section>
+    <section class="section-head"><h2>Latest activity</h2><button class="text-btn" data-page="history">View all</button></section>
+    <div id="activity" class="activity"><div class="empty">No transactions yet. Try a demo action.</div></div>
+  </main>
+  <nav><button class="active" data-page="home">⌂<small>Home</small></button><button data-page="tasks">✓<small>Tasks</small></button><button data-page="team">♧<small>Team</small></button><button data-page="wallet">▣<small>Wallet</small></button><button data-page="profile">☻<small>Profile</small></button></nav>
 </div>
-
-<div class="box hidden" id="dashboard">
-<h1>COME PAY</h1>
-<h2>Welcome!</h2>
-<p id="userEmail"></p>
-<h3>My Wallet</h3>
-<h1>0 Coins</h1>
-<p>Wallet is awaiting secure server setup.</p>
-<button id="logoutBtn">Logout</button>
-</div>
-
-<script type="module">
-
-import { initializeApp }
- import {
-  getFirestore,
-  doc,
-  getDoc,
-  setDoc,
-  serverTimestamp
-} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
-from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
-
-import {
- getAuth,
- createUserWithEmailAndPassword,
- signInWithEmailAndPassword,
- onAuthStateChanged,
- signOut
-} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
-
-const firebaseConfig = {
-  apiKey: "AIzaSyBG3--M3GwcdcuTTug1qh5NtmDc2jFV-N4",
-  authDomain: "come-pay.firebaseapp.com",
-  projectId: "come-pay",
-  storageBucket: "come-pay.firebasestorage.app",
-  messagingSenderId: "608690247320",
-  appId: "1:608690247320:web:798818677a9af4bd2ee2ed"
-};
-
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
-const $ = id => document.getElementById(id);
-
-let signupMode = true;
-
-$("toggle").onclick = () => {
- signupMode = !signupMode;
- $("name").classList.toggle("hidden",!signupMode);
- $("signupBtn").classList.toggle("hidden",!signupMode);
- $("loginBtn").classList.toggle("hidden",signupMode);
- $("heading").innerText = signupMode ? "Create Account" : "Login";
- $("toggle").innerText = signupMode
- ? "Already have an account? Login"
- : "New user? Create Account";
- $("message").innerText = "";
-};
-
-$("signupBtn").onclick = async () => {
- try {
-  const name = $("name").value.trim();
-  const email = $("email").value.trim();
-  const password = $("password").value;
-
-  if(!name) throw new Error("Enter your name");
-
-  const result = await createUserWithEmailAndPassword(
-   auth,email,password
-  );
-
-  await result.user.updateProfile({displayName:name});
-
- } catch(error) {
-  $("message").innerText = error.message;
- }
-};
-
-$("loginBtn").onclick = async () => {
- try {
-  await signInWithEmailAndPassword(
-   auth,
-   $("email").value.trim(),
-   $("password").value
-  );
- } catch(error) {
-  $("message").innerText = error.message;
- }
-};
-
-$("logoutBtn").onclick = () => signOut(auth);
-
-onAuthStateChanged(auth, async user => {
-  if (user) {
-    try {
-      const profileRef = doc(db, "users", user.uid);
-      const profileSnap = await getDoc(profileRef);
-
-      if (!profileSnap.exists()) {
-        await setDoc(profileRef, {
-          name: user.displayName || "COME PAY User",
-          email: user.email || "",
-          createdAt: serverTimestamp()
-        });
-      }
-    } catch (error) {
-      $("message").innerText = error.message;
-    }
-
-    $("authBox").classList.add("hidden");
-    $("dashboard").classList.remove("hidden");
-    $("userEmail").innerText = user.email;
-  } else {
-    $("dashboard").classList.add("hidden");
-    $("authBox").classList.remove("hidden");
-  }
-});
- if(user) {
-  $("authBox").classList.add("hidden");
-  $("dashboard").classList.remove("hidden");
-  $("userEmail").innerText = user.email;
- } else {
-  $("dashboard").classList.add("hidden");
-  $("authBox").classList.remove("hidden");
- }
-});
-
-</script>
-</body>
-</html>
+<div class="modal hidden" id="modal"><div class="dialog"><button class="close" id="close">×</button><div id="modalContent"></div></div></div>
+<script src="app.js"></script>
+</body></html>
