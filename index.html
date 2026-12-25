@@ -1069,10 +1069,25 @@ function closePayChoice(){
  document.getElementById("payChoice").classList.add("hidden");
  document.getElementById("dashboard").classList.remove("hidden");
 }function openWallet(){
- document.getElementById("dashboard").classList.add("hidden");
- document.getElementById("paymentPage").classList.add("hidden");
- document.getElementById("payChoice").classList.add("hidden");
- document.getElementById("walletPage").classList.remove("hidden");
+document.getElementById("dashboard").classList.add("hidden");
+document.getElementById("paymentPage").classList.add("hidden");
+document.getElementById("payChoice").classList.add("hidden");
+document.getElementById("walletPage").classList.remove("hidden");
+
+let history=JSON.parse(localStorage.getItem("withdrawHistory")||"[]");
+
+document.getElementById("withdrawHistory").innerHTML=
+"<h3>Withdrawal History</h3>"+
+history.map(item=>
+`<div class="order-card">
+
+ <p>Amount: ₹${item.amount}</p>
+ <p>Bank: ${item.bank}</p>
+ <p>Account: ${item.account}</p>
+ <p>Status: ${item.status}</p>
+ <p>Date: ${item.date}</p>
+ </div>`
+ ).join("");
 }
 function saveBank(){
 let accountName=document.getElementById("accountName").value;
