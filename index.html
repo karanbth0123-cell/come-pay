@@ -619,4 +619,151 @@ invite:invite
 
 localStorage.setItem("user_"+n,JSON.stringify(userData));
 
-alert("Registration Successful! Your
+alert("Registration Successful! Your ID: "+userID);
+verified=false;
+otp="";
+page("login");
+}
+
+function login(){
+
+let n=document.getElementById("loginName").value.trim();
+let p=document.getElementById("loginPass").value;
+
+if(!n)return alert("Enter Username");
+if(!p)return alert("Enter Password");
+
+if(!document.getElementById("loginAgree").checked)
+return alert("Accept Agreement");
+
+let saved=localStorage.getItem("user_"+n);
+
+if(!saved)return alert("Account Not Found");
+
+let data=JSON.parse(saved);
+
+if(data.password!==p)
+return alert("Wrong Password");
+
+currentUser=n;
+openDashboard(data);
+
+}
+
+function openDashboard(data){
+
+document.querySelectorAll(".card").forEach(x=>{
+x.classList.add("hidden");
+});
+
+document.getElementById("dashboard").classList.remove("hidden");
+document.getElementById("bottomNav").classList.remove("hidden");
+
+document.getElementById("displayName").innerText=currentUser;
+document.getElementById("displayID").innerText=data.userID;
+
+document.getElementById("profileName").innerText=currentUser;
+document.getElementById("profileID").innerText=data.userID;
+
+document.getElementById("balanceAmount").innerText=
+"₹ "+Number(data.balance||0).toFixed(2);
+
+window.scrollTo(0,0);
+
+}
+
+function forgotOTP(){
+
+let m=document.getElementById("forgotMobile").value;
+
+if(!/^[6-9][0-9]{9}$/.test(m))
+return alert("Enter valid mobile number");
+
+forgotDemoOTP=String(Math.floor(100000+Math.random()*900000));
+
+alert("DEMO OTP: "+forgotDemoOTP);
+
+}
+
+function resetPass(){
+
+let m=document.getElementById("forgotMobile").value;
+let code=document.getElementById("forgotCode").value;
+let p=document.getElementById("newPass").value;
+let c=document.getElementById("confirmNew").value;
+
+if(!forgotDemoOTP || code!==forgotDemoOTP)
+return alert("Wrong OTP");
+
+if(p.length<6)return alert("Password too short");
+if(p!==c)return alert("Passwords do not match");
+
+let found=false;
+
+for(let i=0;i<localStorage.length;i++){
+
+let key=localStorage.key(i);
+
+if(key && key.startsWith("user_")){
+
+let d=JSON.parse(localStorage.getItem(key));
+
+if(d.mobile===m){
+
+d.password=p;
+localStorage.setItem(key,JSON.stringify(d));
+found=true;
+break;
+
+}
+
+}
+
+}
+
+if(!found)return alert("Account not found");
+
+forgotDemoOTP="";
+alert("Password changed successfully");
+page("login");
+
+}
+
+function navPage(name,element){
+
+document.querySelectorAll(".nav-item").forEach(x=>{
+x.classList.remove("active");
+});
+
+element.classList.add("active");
+
+if(name==="My"){
+document.getElementById("profileName").scrollIntoView();
+}else if(name==="Home"){
+window.scrollTo(0,0);
+}else{
+coming(name);
+}
+
+}
+
+function coming(name){
+alert(name+" section coming soon!");
+}
+
+function logout(){
+
+currentUser="";
+
+document.getElementById("dashboard").classList.add("hidden");
+document.getElementById("bottomNav").classList.add("hidden");
+
+page("login");
+
+window.scrollTo(0,0);
+
+}
+
+</script>
+</body>
+</html>
