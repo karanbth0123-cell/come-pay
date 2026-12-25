@@ -1,208 +1,622 @@
-<!DOCTYPE html><html lang="en">
+<!DOCTYPE html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pay Zone</title>
+<title>PAY ZONE</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f2f8f4;font-family:Arial;color:#222}
-header{background:#078b50;color:white;padding:22px;text-align:center;font-size:26px;font-weight:bold}
-.container{max-width:450px;margin:auto;padding:15px}
-.card{background:white;padding:20px;border-radius:14px;margin:15px 0;box-shadow:0 3px 12px #ddd}
-h2{text-align:center;color:#078b50}
-input{width:100%;padding:14px;margin:9px 0;border:1px solid #ddd;border-radius:8px}
-button{width:100%;padding:14px;background:#078b50;color:white;border:0;border-radius:8px;font-size:16px;margin-top:10px}
-a{color:#078b50;text-decoration:none}
+
+body{
+ margin:0;
+ background:#f2f8f4;
+ font-family:Arial,sans-serif;
+ color:#222;
+ padding-bottom:85px;
+}
+
+header{
+ background:#078b50;
+ color:white;
+ padding:22px;
+ text-align:center;
+ font-size:27px;
+ font-weight:bold;
+}
+
+.container{
+ max-width:500px;
+ margin:auto;
+ padding:15px;
+}
+
+.card{
+ background:white;
+ padding:25px;
+ border-radius:20px;
+ margin:25px 0;
+ box-shadow:0 4px 15px #ddd;
+}
+
+h2{
+ text-align:center;
+ color:#078b50;
+}
+
+input{
+ width:100%;
+ padding:16px;
+ margin:9px 0;
+ border:1px solid #ddd;
+ border-radius:12px;
+ font-size:16px;
+}
+
+button{
+ width:100%;
+ padding:16px;
+ background:#078b50;
+ color:white;
+ border:0;
+ border-radius:10px;
+ font-size:17px;
+ margin-top:12px;
+ cursor:pointer;
+}
+
+a{
+ color:#078b50;
+ text-decoration:none;
+}
+
 .hidden{display:none!important}
-.links{display:flex;justify-content:space-between;margin-top:15px}
-.agree{display:flex;gap:8px;font-size:13px;margin-top:12px}
+
+.links{
+ display:flex;
+ justify-content:space-between;
+ margin-top:20px;
+}
+
+.agree{
+ display:flex;
+ gap:10px;
+ align-items:center;
+ font-size:14px;
+ margin:15px 0;
+}
+
 .agree input{width:auto}
-.balance{background:linear-gradient(135deg,#078b50,#20b875);color:white;text-align:center;padding:25px;border-radius:15px}
-.balance h1{font-size:32px;margin:12px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px}
-.item{background:white;border-radius:12px;padding:20px 8px;text-align:center;box-shadow:0 2px 8px #ddd;cursor:pointer}
-.icon{font-size:28px}
-.item p{margin-bottom:0;color:#078b50;font-weight:bold}
-.footer{text-align:center;color:#777;padding:20px;font-size:13px}
+
+/* DASHBOARD */
+
+.user-header{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:15px 5px;
+}
+
+.user-info{
+ display:flex;
+ align-items:center;
+ gap:12px;
+}
+
+.avatar{
+ width:58px;
+ height:58px;
+ background:#dceee8;
+ border-radius:50%;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:30px;
+}
+
+.user-info h2{
+ color:#111;
+ text-align:left;
+ margin:0;
+ font-size:23px;
+}
+
+.user-info p{
+ margin:7px 0 0;
+ font-size:16px;
+}
+
+.bell{
+ font-size:28px;
+}
+
+.banner{
+ background:linear-gradient(120deg,#078b50,#13b8a0,#2875e9);
+ color:white;
+ padding:25px 18px;
+ border-radius:22px;
+ margin:15px 0 25px;
+ text-align:center;
+}
+
+.banner h2{
+ color:white;
+ font-size:25px;
+ margin:5px;
+}
+
+.banner p{
+ font-size:16px;
+ line-height:1.5;
+}
+
+.balance{
+ background:linear-gradient(120deg,#07975b,#08a56a);
+ color:white;
+ padding:35px 25px;
+ border-radius:25px;
+ min-height:250px;
+ position:relative;
+ overflow:hidden;
+}
+
+.balance h3{
+ font-size:23px;
+ margin:0;
+}
+
+.balance h1{
+ font-size:49px;
+ margin:25px 0;
+}
+
+.detail{
+ background:white;
+ color:#222;
+ width:auto;
+ padding:13px 45px;
+ border-radius:40px;
+ float:right;
+ margin:0;
+ font-weight:bold;
+}
+
+.summary{
+ display:flex;
+ background:linear-gradient(120deg,#087eaa,#079b62);
+ color:white;
+ padding:25px 8px;
+ border-radius:22px;
+ margin:23px 0;
+}
+
+.summary div{
+ width:50%;
+ text-align:center;
+}
+
+.summary h3{
+ font-size:20px;
+}
+
+.deposit{
+ border-right:1px solid #ffffff66;
+}
+
+.shortcuts{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:8px;
+ margin:25px 0;
+}
+
+.shortcut{
+ text-align:center;
+ cursor:pointer;
+}
+
+.icon{
+ height:78px;
+ background:#e7f6f0;
+ border-radius:18px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:35px;
+ margin-bottom:10px;
+}
+
+.shortcut p{
+ font-size:15px;
+ font-weight:bold;
+ margin:0;
+}
+
+.reward{
+ background:linear-gradient(120deg,#0ab7c8,#2672ed);
+ color:white;
+ padding:22px;
+ border-radius:22px;
+ margin:25px 0;
+}
+
+.reward small{
+ font-weight:bold;
+ font-size:15px;
+}
+
+.reward h1{
+ font-size:32px;
+ margin:12px 0;
+}
+
+.reward p{
+ font-size:17px;
+ line-height:1.5;
+}
+
+.reward button{
+ background:white;
+ color:#1766ca;
+ width:auto;
+ padding:12px 25px;
+ border-radius:30px;
+ font-weight:bold;
+}
+
+.bottom-nav{
+ position:fixed;
+ bottom:0;
+ left:0;
+ width:100%;
+ background:white;
+ display:flex;
+ justify-content:space-around;
+ padding:12px 3px;
+ box-shadow:0 -3px 15px #0001;
+ z-index:10;
+}
+
+.nav-item{
+ text-align:center;
+ color:#999;
+ font-size:12px;
+ font-weight:bold;
+ cursor:pointer;
+}
+
+.nav-item span{
+ display:block;
+ font-size:25px;
+ margin-bottom:5px;
+}
+
+.nav-item.active{
+ color:#078b50;
+}
+
+.footer{
+ text-align:center;
+ color:#888;
+ padding:20px;
+ font-size:13px;
+}
+
+@media(max-width:380px){
+ .balance h1{font-size:40px}
+ .shortcut p{font-size:12px}
+ .summary h3{font-size:16px}
+}
 </style>
 </head>
-<body><header>💚 PAY ZONE</header><div class="container"><!-- LOGIN --><div class="card" id="login">
+
+<body>
+
+<header>💚 PAY ZONE</header>
+
+<div class="container">
+
+<!-- LOGIN -->
+
+<div class="card" id="login">
 <h2>LOGIN</h2>
+
 <input id="loginName" placeholder="User Name">
 <input id="loginPass" type="password" placeholder="Password">
+
 <label class="agree">
 <input type="checkbox" id="loginAgree">
 <span>I agree to User Privacy Agreement & Terms</span>
 </label>
+
 <button onclick="login()">LOGIN NOW</button>
+
 <div class="links">
 <a href="#" onclick="page('register')">Register Now</a>
 <a href="#" onclick="page('forgot')">Forgot Password?</a>
 </div>
-</div><!-- REGISTER --><div class="card hidden" id="register">
+</div>
+
+<!-- REGISTER -->
+
+<div class="card hidden" id="register">
 <h2>CREATE ACCOUNT</h2>
+
 <input id="regName" placeholder="User Name">
 <input id="regMobile" maxlength="10" placeholder="Mobile Number">
+
 <button onclick="sendOTP()">SEND OTP</button>
+
 <input id="regOTP" maxlength="6" placeholder="Enter OTP">
+
 <button onclick="verifyOTP()">VERIFY OTP</button>
+
 <input id="regPass" type="password" placeholder="Create Password">
 <input id="regConfirm" type="password" placeholder="Confirm Password">
-<input id="invite" placeholder="Invite Code (Required)">
+<input id="invite" placeholder="Invite Code">
+
 <label class="agree">
 <input type="checkbox" id="regAgree">
 <span>I agree to User Privacy Agreement & Terms</span>
 </label>
+
 <button onclick="register()">REGISTER NOW</button>
+
 <p><a href="#" onclick="page('login')">Back to Login</a></p>
-</div><!-- FORGOT --><div class="card hidden" id="forgot">
+</div>
+
+<!-- FORGOT PASSWORD -->
+
+<div class="card hidden" id="forgot">
+
 <h2>FORGOT PASSWORD</h2>
+
 <input id="forgotMobile" maxlength="10" placeholder="Mobile Number">
+
 <button onclick="forgotOTP()">SEND OTP</button>
+
 <input id="forgotCode" maxlength="6" placeholder="Enter OTP">
+
 <input id="newPass" type="password" placeholder="New Password">
 <input id="confirmNew" type="password" placeholder="Confirm Password">
-<button onclick="resetPass()">RESET PASSWORD</button>
-<p><a href="#" onclick="page('login')">Back to Login</a></p>
-</div><!-- DASHBOARD --><div id="dashboard" class="hidden"><div class="card">
-<h2>Welcome to Pay Zone 🎉</h2>
-<p style="text-align:center">Your Account Dashboard</p>
-</div><div class="balance">
-<p>MY WALLET BALANCE</p>
-<h1>₹ 0.00</h1>
-<p>Available Balance</p>
-</div><div class="grid"><div class="item" onclick="coming('Deposit')">
-<div class="icon">💰</div>
-<p>Deposit</p>
-</div><div class="item" onclick="coming('Withdraw')">
-<div class="icon">🏦</div>
-<p>Withdraw</p>
-</div><div class="item" onclick="coming('My Team')">
-<div class="icon">👥</div>
-<p>My Team</p>
-</div><div class="item" onclick="coming('Daily Rewards')">
-<div class="icon">🎁</div>
-<p>Daily Rewards</p>
-</div><div class="item" onclick="coming('Income Details')">
-<div class="icon">📊</div>
-<p>Income Details</p>
-</div><div class="item" onclick="coming('My Profile')">
-<div class="icon">👤</div>
-<p>My Profile</p>
-</div><div class="item" onclick="coming('Transaction History')">
-<div class="icon">📃</div>
-<p>History</p>
-</div><div class="item" onclick="coming('Customer Support')">
-<div class="icon">🎧</div>
-<p>Support</p>
-</div></div><button onclick="logout()" style="background:#d93636;margin-top:20px">LOGOUT</button>
 
-</div><div class="footer">© 2026 Pay Zone | All Rights Reserved</div></div><script>
+<button onclick="resetPass()">RESET PASSWORD</button>
+
+<p><a href="#" onclick="page('login')">Back to Login</a></p>
+
+</div>
+
+<!-- DASHBOARD -->
+
+<div id="dashboard" class="hidden">
+
+<div class="user-header">
+
+<div class="user-info">
+<div class="avatar">👤</div>
+
+<div>
+<h2 id="displayName">User</h2>
+<p>ID: <span id="displayID"></span></p>
+</div>
+</div>
+
+<div class="bell" onclick="coming('Notifications')">🔔</div>
+
+</div>
+
+<!-- BANNER -->
+
+<div class="banner">
+<h2>💚 WELCOME TO PAY ZONE</h2>
+<p>Your Digital Rewards Dashboard</p>
+<p>Safe • Simple • Smart</p>
+</div>
+
+<!-- BALANCE -->
+
+<div class="balance">
+
+<h3>Available Balance</h3>
+
+<h1 id="balanceAmount">₹ 0.00</h1>
+
+<button class="detail"
+onclick="coming('Balance Details')">
+Detail
+</button>
+
+</div>
+
+<!-- DEPOSIT WITHDRAW -->
+
+<div class="summary">
+
+<div class="deposit">
+<h3>⬆ Deposit</h3>
+<h3>₹ 0.00</h3>
+</div>
+
+<div>
+<h3>⬇ Withdrawal</h3>
+<h3>₹ 0.00</h3>
+</div>
+
+</div>
+
+<!-- SHORTCUTS -->
+
+<div class="shortcuts">
+
+<div class="shortcut" onclick="coming('USDT')">
+<div class="icon">💵</div>
+<p>USDT</p>
+</div>
+
+<div class="shortcut" onclick="coming('Task')">
+<div class="icon">📋</div>
+<p>Task</p>
+</div>
+
+<div class="shortcut" onclick="coming('Team')">
+<div class="icon">👥</div>
+<p>Team</p>
+</div>
+
+<div class="shortcut" onclick="coming('Order')">
+<div class="icon">📦</div>
+<p>Order</p>
+</div>
+
+</div>
+
+<!-- REWARDS -->
+
+<div class="reward">
+
+<small>NEWCOMER REWARDS</small>
+
+<h1>In Progress</h1>
+
+<p>Complete daily tasks to explore rewards.</p>
+
+<button onclick="coming('Rewards Details')">
+View Details
+</button>
+
+</div>
+
+<!-- PROFILE -->
+
+<div class="card">
+
+<h2>MY ACCOUNT</h2>
+
+<p>User Name: <b id="profileName"></b></p>
+<p>User ID: <b id="profileID"></b></p>
+
+<button onclick="coming('My Profile')">
+MY PROFILE
+</button>
+
+<button onclick="logout()" style="background:#d93636">
+LOGOUT
+</button>
+
+</div>
+
+</div>
+
+<div class="footer">
+© 2026 Pay Zone | All Rights Reserved
+</div>
+
+</div>
+
+<!-- BOTTOM NAVIGATION -->
+
+<nav class="bottom-nav hidden" id="bottomNav">
+
+<div class="nav-item active" onclick="navPage('Home',this)">
+<span>🏠</span>Home
+</div>
+
+<div class="nav-item" onclick="navPage('Payment',this)">
+<span>💳</span>Payment
+</div>
+
+<div class="nav-item" onclick="navPage('Wallet',this)">
+<span>👛</span>Wallet
+</div>
+
+<div class="nav-item" onclick="navPage('Statistics',this)">
+<span>📊</span>Statistics
+</div>
+
+<div class="nav-item" onclick="navPage('My',this)">
+<span>👤</span>My
+</div>
+
+</nav>
+
+<script>
+
 let otp="";
 let verified=false;
 let forgotDemoOTP="";
+let currentUser="";
 
 function page(id){
-document.querySelectorAll(".card").forEach(x=>x.classList.add("hidden"));
+
+document.querySelectorAll(".card").forEach(x=>{
+x.classList.add("hidden");
+});
+
 document.getElementById("dashboard").classList.add("hidden");
+document.getElementById("bottomNav").classList.add("hidden");
+
 document.getElementById(id).classList.remove("hidden");
+
 }
 
 function sendOTP(){
+
 let m=document.getElementById("regMobile").value;
-if(!/^[6-9][0-9]{9}$/.test(m))return alert("Enter valid mobile number");
+
+if(!/^[6-9][0-9]{9}$/.test(m))
+return alert("Enter valid mobile number");
+
 otp=String(Math.floor(100000+Math.random()*900000));
 verified=false;
+
 alert("DEMO OTP: "+otp);
+
 }
 
 function verifyOTP(){
+
 if(otp && document.getElementById("regOTP").value===otp){
+
 verified=true;
 alert("OTP Verified Successfully");
-}else alert("Wrong OTP");
+
+}else{
+
+alert("Wrong OTP");
+
+}
+
 }
 
 function register(){
-let n=regName.value.trim();
-let m=regMobile.value;
-let p=regPass.value;
-let c=regConfirm.value;
+
+let n=document.getElementById("regName").value.trim();
+let m=document.getElementById("regMobile").value;
+let p=document.getElementById("regPass").value;
+let c=document.getElementById("regConfirm").value;
+let invite=document.getElementById("invite").value.trim();
 
 if(n.length<3)return alert("Enter User Name");
 if(!/^[6-9][0-9]{9}$/.test(m))return alert("Enter valid Mobile Number");
 if(!verified)return alert("Verify OTP first");
 if(p.length<6)return alert("Password must be at least 6 characters");
 if(p!==c)return alert("Passwords do not match");
-if(!invite.value.trim())return alert("Invite Code is required");
-if(!regAgree.checked)return alert("Accept Agreement");
+if(!invite)return alert("Invite Code is required");
+if(!document.getElementById("regAgree").checked)return alert("Accept Agreement");
 
-if(localStorage.getItem("user_"+n))return alert("Username already exists");
+if(localStorage.getItem("user_"+n))
+return alert("Username already exists");
 
-localStorage.setItem("user_"+n,JSON.stringify({
-mobile:m,password:p
-}));
+let userID=Math.floor(100000+Math.random()*900000);
 
-alert("Registration Successful!");
-page("login");
-}
+let userData={
+mobile:m,
+password:p,
+userID:userID,
+balance:0,
+invite:invite
+};
 
-function login(){
-let n=loginName.value.trim();
-let p=loginPass.value;
+localStorage.setItem("user_"+n,JSON.stringify(userData));
 
-if(!loginAgree.checked)return alert("Accept Privacy Agreement");
-
-let data=JSON.parse(localStorage.getItem("user_"+n)||"null");
-
-if(data && data.password===p){
-page("dashboard");
-}else alert("Invalid User Name or Password");
-}
-
-function forgotOTP(){
-let m=forgotMobile.value;
-if(!/^[6-9][0-9]{9}$/.test(m))return alert("Enter valid mobile number");
-forgotDemoOTP=String(Math.floor(100000+Math.random()*900000));
-alert("DEMO OTP: "+forgotDemoOTP);
-}
-
-function resetPass(){
-let m=forgotMobile.value;
-let code=forgotCode.value;
-let p=newPass.value;
-let c=confirmNew.value;
-
-if(!forgotDemoOTP || code!==forgotDemoOTP)return alert("Wrong OTP");
-if(p.length<6)return alert("Password too short");
-if(p!==c)return alert("Passwords do not match");
-
-let found=false;
-
-for(let k=0;k<localStorage.length;k++){
-let key=localStorage.key(k);
-if(key && key.startsWith("user_")){
-let d=JSON.parse(localStorage.getItem(key));
-if(d.mobile===m){
-d.password=p;
-localStorage.setItem(key,JSON.stringify(d));
-found=true;
-break;
-}
-}
-}
-
-if(!found)return alert("Account not found");
-alert("Password changed successfully");
-page("login");
-}
-
-function coming(name){
-alert(name+" feature coming soon!");
-}
-
-function logout(){
-page("login");
-}
-</script></body>
-</html>
+alert("Registration Successful! Your
