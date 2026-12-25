@@ -1071,34 +1071,43 @@ function closePayChoice(){
  document.getElementById("paymentPage").classList.add("hidden");
  document.getElementById("payChoice").classList.add("hidden");
  document.getElementById("walletPage").classList.remove("hidden");
-}function saveBank(){
- let accountName=document.getElementById("accountName").value;
- let bankName=document.getElementById("bankName").value;
- let accountNumber=document.getElementById("accountNumber").value;
- let ifsc=document.getElementById("ifsc").value;
- let upiId=document.getElementById("upiId").value;
+function saveBank(){
+let accountName=document.getElementById("accountName").value;
+let bankName=document.getElementById("bankName").value;
+let accountNumber=document.getElementById("accountNumber").value;
+let ifsc=document.getElementById("ifsc").value;
+let upiId=document.getElementById("upiId").value;
 
- if(!accountName || !bankName || !accountNumber || !ifsc){
-   alert("Please fill all bank details");
-   return;
- }
+if(!accountName || !bankName || !accountNumber || !ifsc){
+alert("Please fill all bank details");
+return;
+}
 
- localStorage.setItem("bankDetails",JSON.stringify({
-   accountName,bankName,accountNumber,ifsc,upiId
- }));
+let bankDetails={accountName,bankName,accountNumber,ifsc,upiId};
 
- alert("Bank Account Saved Successfully!");
+localStorage.setItem("bankDetails",JSON.stringify(bankDetails));
+
+document.getElementById("savedBankDetails").innerHTML=
+`<div class="order-card">
+
+ <h3>Saved Bank Account</h3>
+ <p>Account Holder: ${accountName}</p>
+ <p>Bank: ${bankName}</p>
+ <p>Account Number: ${accountNumber}</p>
+ <p>IFSC: ${ifsc}</p>
+ <p>UPI ID: ${upiId}</p>
+ </div>`;alert("Bank Account Saved Successfully!");
 }
 
 function requestWithdraw(){
- let amount=Number(document.getElementById("withdrawAmount").value);
+let amount=Number(document.getElementById("withdrawAmount").value);
 
- if(amount<=0){
-   alert("Enter valid amount");
-   return;
- }
+if(amount<=0){
+alert("Enter valid amount");
+return;
+}
 
- alert("Withdrawal request submitted for admin verification.");
+alert("Demo only: withdrawal request submitted for admin verification.");
 }
 </script>
 </body>
