@@ -1103,27 +1103,44 @@ document.getElementById("savedBankDetails").innerHTML=
 }
 
 function requestWithdraw(){
-let amount=Number(document.getElementById("withdrawAmount").value);
+ let amount=Number(document.getElementById("withdrawAmount").value);
+ let bank=JSON.parse(localStorage.getItem("bankDetails")||"null");
 
-let bank=JSON.parse(localStorage.getItem("bankDetails")||"null");
+ if(!bank){
+   alert("Please add your bank account first.");
+   return;
+ }
 
-if(!bank){
-alert("Please add your bank account first.");
-return;
-}
+ if(amount<=0){
+   alert("Enter valid amount");
+   return;
+ }
 
-if(amount<=0){
-alert("Enter valid amount");
-return;
-}
+ let history=JSON.parse(localStorage.getItem("withdrawHistory")||"[]");
 
-alert(
-"Withdrawal Request Submitted!\n"+
-"Amount: ₹"+amount+"\n"+
-"Bank: "+bank.bankName+"\n"+
-"Account Holder: "+bank.accountName+"\n"+
-"Admin verification required."
-);
+ history.push({
+   amount:amount,
+   bank:bank.bankName,
+   account:bank.accountName,
+   status:"Pending",
+   date:new Date().toLocaleString()
+ });
+
+ localStorage.setItem("withdrawHistory",JSON.stringify(history));
+
+ document.getElementById("withdrawHistory").innerHTML=
+ "<h3>Withdrawal History</h3>"+
+ history.map(item=>
+ `<div class="order-card">
+ <p>Amount: ₹${item.amount}</p>
+ <p>Bank: ${item.bank}</p>
+ <p>Account: ${item.account}</p>
+ <p>Status: ${item.status}</p>
+ <p>Date: ${item.date}</p>
+ </div>`
+ ).join("");
+
+ alert("Withdrawal Request Submitted Successfully!");
 }
 </script>
 </body>
