@@ -1322,6 +1322,20 @@ function showOrderHistory() {
             <p>Status: ${order.status}</p>
         </div>
     `;
+}function saveUPI() {
+    let upi = document.getElementById("userUPI").value.trim();
+
+    if (!upi || !upi.includes("@")) {
+        alert("Please enter a valid UPI ID");
+        return;
+    }
+
+    localStorage.setItem("userUPI", upi);
+
+    document.getElementById("savedUPI").innerHTML =
+        "Saved UPI ID: " + upi;
+
+    alert("UPI ID Saved Successfully!");
 }
 function closeDepositPage() {
 document.getElementById("depositPage").classList.add("hidden");
