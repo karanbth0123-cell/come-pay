@@ -1264,7 +1264,15 @@ page.innerHTML = `
         <h3>Amount: ₹${amount}</h3>
         <p>Payment Method: UPI QR</p>
         <p>UPI ID: payzone09@axl</p>
+<label>Upload Voucher</label>
+<input type="file" id="voucherFile" accept="image/*">
 
+<br><br>
+
+<label>Enter UTR Number</label>
+<input type="text" id="utrNumber" placeholder="Enter Transaction ID">
+
+<br><br>
         <button onclick="makePayment(${amount})">
             Pay ₹${amount}
         </button>
