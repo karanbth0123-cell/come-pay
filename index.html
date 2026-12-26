@@ -1044,32 +1044,32 @@ element.classList.add("active");
 
 let dashboard=document.getElementById("dashboard");
 let payment=document.getElementById("paymentPage");
-
-if(name==="Payment"){
+let wallet=document.getElementById("walletPage");
 
 dashboard.classList.add("hidden");
+payment.classList.add("hidden");
+wallet.classList.add("hidden");
+
+if(name==="Home"){
+dashboard.classList.remove("hidden");
+window.scrollTo(0,0);
+
+}else if(name==="Payment"){
 payment.classList.remove("hidden");
 
-let data=JSON.parse(localStorage.getItem("user_"+currentUser)||"{}");
+}else if(name==="Wallet"){
+wallet.classList.remove("hidden");
 
-document.getElementById("paymentBalance").innerText=
-"₹ "+Number(data.balance||0).toFixed(2);
-
-}else{
-
-payment.classList.add("hidden");
+}else if(name==="My"){
 dashboard.classList.remove("hidden");
-
-if(name==="My"){
 document.getElementById("profileName").scrollIntoView();
-}else if(name==="Home"){
-window.scrollTo(0,0);
+
 }else{
+dashboard.classList.remove("hidden");
 coming(name);
 }
 
-}
-
+document.getElementById("bottomNav").classList.remove("hidden");
 document.getElementById("bottomNav").style.display="flex";
 
 }
