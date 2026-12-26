@@ -1307,7 +1307,7 @@ page.innerHTML = `
     order.status = "Verification Pending";
 
     localStorage.setItem("currentOrder", JSON.stringify(order));
-
+showOrderHistory();
     alert("Voucher Submitted! Payment Verification Pending.");
 }
 
