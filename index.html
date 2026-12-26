@@ -1187,27 +1187,37 @@ showOrderHistory();
 }
 
 function showOrderHistory() {
-    let box = document.getElementById("orderHistory");
+let box = document.getElementById("orderHistory");
+
+if (!box) return;
+
 if (orderHistory.length === 0) {
     box.innerHTML = "No Order History Yet";
     return;
-}window.onload = function() {
-    showOrderHistory();
-};
-    if (!box) return;
-
-    box.innerHTML = "";
-
-    orderHistory.forEach((order, index) => {
-        box.innerHTML += `
-            <div>
-                Order ${index + 1} - ₹${order.amount}
-                <br>
-                Date: ${order.date}
-            </div>
-        `;
-    });
 }
+
+box.innerHTML = "";
+
+orderHistory.forEach((order, index) => {
+    box.innerHTML += `
+        <div class="order-card">
+            <h3>Order #${index + 1}</h3>
+            <p>Order ID: ${order.id}</p>
+            <p>Amount: ₹${order.amount}</p>
+            <p>Date: ${order.date}</p>
+            <p>Status: ${order.status}</p>
+            <button onclick="alert('Order ID: ${order.id}\\nAmount: ₹${order.amount}\\nStatus: ${order.status}')">
+                View Details
+            </button>
+        </div>
+    `;
+});
+
+}
+
+window.onload = function() {
+showOrderHistory();
+};
 </script>
 </body>
 </html>
