@@ -1243,51 +1243,41 @@ let order = {
 id: "PZ" + Date.now(),
 amount: amount,
 date: new Date().toLocaleString(),
-status: "Pending"
+status: "Payment Pending"
 };
 
-orderHistory.push(order);
+localStorage.setItem("currentOrder", JSON.stringify(order));
 
-localStorage.setItem("orderHistory", JSON.stringify(orderHistory));
+document.getElementById("dashboard").classList.add("hidden");
+document.getElementById("paymentPage").classList.add("hidden");
+document.getElementById("payChoice").classList.add("hidden");
+document.getElementById("walletPage").classList.add("hidden");
 
-alert("Order placed successfully!");
+let page = document.getElementById("depositPage");
+page.classList.remove("hidden");
 
-showOrderHistory();
+page.innerHTML = `
+    <div class="order-card">
+        <h2>PAY ZONE Payment</h2>
+        <h3>Amount: ₹${amount}</h3>
+        <p>Payment Method: UPI QR</p>
+        <p>UPI ID: payzone09@axl</p>
 
-}
+        <button onclick="makePayment(${amount})">
+            Pay ₹${amount}
+        </button>
 
-function showOrderHistory() {
-let box = document.getElementById("orderHistory");
-
-if (!box) return;
-
-if (orderHistory.length === 0) {
-    box.innerHTML = "No Order History Yet";
-    return;
-}
-
-box.innerHTML = "";
-
-orderHistory.forEach((order, index) => {
-    box.innerHTML += `
-        <div class="order-card">
-            <h3>Order #${index + 1}</h3>
-            <p>Order ID: ${order.id}</p>
-            <p>Amount: ₹${order.amount}</p>
-            <p>Date: ${order.date}</p>
-            <p>Status: ${order.status}</p>
-            <button onclick="alert('Order ID: ${order.id}\\nAmount: ₹${order.amount}\\nStatus: ${order.status}')">
-                View Details
-            </button>
-        </div>
-    `;
-});
+        <br><br>
+        <button onclick="closeDepositPage()">Back</button>
+    </div>
+`;
 
 }
 
-window.onload = function() {
-showOrderHistory();
-};
+function closeDepositPage() {
+document.getElementById("depositPage").classList.add("hidden");
+document.getElementById("dashboard").classList.remove("hidden");
+}
 </script>
 </body>
 </html>
