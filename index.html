@@ -1161,8 +1161,35 @@ function requestWithdraw(){
  ).join("");
 
  alert("Withdrawal Request Submitted Successfully!");
-}function buyOrder(amount) {
+}let orderHistory = [];
+
+function buyOrder(amount) {
+    orderHistory.push({
+        amount: amount,
+        date: new Date().toLocaleString()
+    });
+
     alert("Order placed successfully! Amount: ₹" + amount);
+
+    showOrderHistory();
+}
+
+function showOrderHistory() {
+    let box = document.getElementById("orderHistory");
+
+    if (!box) return;
+
+    box.innerHTML = "";
+
+    orderHistory.forEach((order, index) => {
+        box.innerHTML += `
+            <div>
+                Order ${index + 1} - ₹${order.amount}
+                <br>
+                Date: ${order.date}
+            </div>
+        `;
+    });
 }
 </script>
 </body>
