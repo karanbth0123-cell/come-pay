@@ -1431,6 +1431,28 @@ function showDemoFinish(appName) {
         <p>Status: Saved Successfully</p>
         <button onclick="closeDepositPage()">Finish</button>
     </div>`;
+}function showSavedWallets() {
+    let wallets = JSON.parse(
+        localStorage.getItem("savedWallets") || "{}"
+    );
+
+    let box = document.getElementById("savedWalletList");
+
+    if (!box) return;
+
+    let names = Object.keys(wallets);
+
+    if (names.length === 0) {
+        box.innerHTML = "No Wallet Saved Yet";
+        return;
+    }
+
+    box.innerHTML = names.map(name => `
+        <div class="method-card">
+            <h3>${name}</h3>
+            <p>${wallets[name].status}</p>
+        </div>
+    `).join("");
 }
 </script>
 </body>
