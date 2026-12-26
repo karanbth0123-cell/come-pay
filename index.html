@@ -852,9 +852,9 @@ No Order History Yet
 <div class="nav-item" onclick="navPage('My',this)">
 <span>👤</span>My
 </div>
-
+ 
 </nav>
-
+ 
 <script>
 
 let otp="";
@@ -1507,6 +1507,10 @@ function showDemoFinish(appName) {
 window.addEventListener("load", function() {
     showSavedWallets();
     updateDashboardAmount();
+});window.addEventListener("load", function() {
+    document.getElementById("dashboard").classList.add("hidden");
+    document.getElementById("bottomNav").classList.add("hidden");
+    document.getElementById("login").classList.remove("hidden");
 });
 </script>
 </body>
