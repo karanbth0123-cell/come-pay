@@ -1439,7 +1439,6 @@ function showDemoFinish(appName) {
     );
 
     let box = document.getElementById("savedWalletList");
-
     if (!box) return;
 
     let names = Object.keys(wallets);
@@ -1450,9 +1449,12 @@ function showDemoFinish(appName) {
     }
 
     box.innerHTML = names.map(name => `
-        <div class="method-card">
+        <div class="order-card">
             <h3>${name}</h3>
-            <p>${wallets[name].status}</p>
+            <p>Wallet Name: My Wallet</p>
+            <p>Demo UPI: Not Connected</p>
+            <p>Status: Demo Only</p>
+            <p>Deposit Range: ₹10 - ₹100000</p>
         </div>
     `).join("");
 }
