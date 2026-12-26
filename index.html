@@ -504,6 +504,20 @@ font-weight: bold;
 
 #bottomNav{
     display:flex;
+}#bottomNav.hidden{
+    display:none !important;
+}
+
+#bottomNav:not(.hidden){
+    display:flex !important;
+    position:fixed !important;
+    bottom:0 !important;
+    left:0 !important;
+    width:100% !important;
+    justify-content:space-around !important;
+    background:white !important;
+    padding:12px 3px !important;
+    z-index:99999 !important;
 }
 </style>
 </head>
