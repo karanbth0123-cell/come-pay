@@ -1181,7 +1181,10 @@ localStorage.setItem("orderHistory", JSON.stringify(orderHistory));
 
 function showOrderHistory() {
     let box = document.getElementById("orderHistory");
-
+if (orderHistory.length === 0) {
+    box.innerHTML = "No Order History Yet";
+    return;
+}
     if (!box) return;
 
     box.innerHTML = "";
