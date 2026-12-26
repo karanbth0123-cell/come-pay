@@ -1132,18 +1132,16 @@ document.getElementById("depositPage").innerHTML = `
 
 }
 
-function makePayment(){
-let amount = document.getElementById("depositAmount").value;
+function makePayment(amount) {
 
-if (!amount || amount <= 0) {
-    alert("Please enter valid amount");
-    return;
-}
+    if (!amount || amount <= 0) {
+        alert("Please enter valid amount");
+        return;
+    }
 
-let upiLink = "upi://pay?pa=payzone09@axl&pn=PAY%20ZONE&am=" + amount + "&cu=INR";
+    let upiLink = "upi://pay?pa=payzone09@axl&pn=PAY%20ZONE&am=" + amount + "&cu=INR";
 
-window.location.href = upiLink;
-
+    window.location.href = upiLink;
 }
 
 function closePayChoice(){
