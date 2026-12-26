@@ -1009,39 +1009,41 @@ page("login");
 
 function navPage(name,element){
 
- document.querySelectorAll(".nav-item").forEach(x=>{
-   x.classList.remove("active");
- });
+document.querySelectorAll(".nav-item").forEach(x=>{
+x.classList.remove("active");
+});
 
- element.classList.add("active");
+element.classList.add("active");
 
- let dashboard=document.getElementById("dashboard");
- let payment=document.getElementById("paymentPage");
+let dashboard=document.getElementById("dashboard");
+let payment=document.getElementById("paymentPage");
 
- if(name==="Payment"){
+if(name==="Payment"){
 
-   dashboard.classList.add("hidden");
-   payment.classList.remove("hidden");
+dashboard.classList.add("hidden");
+payment.classList.remove("hidden");
 
-   let data=JSON.parse(localStorage.getItem("user_"+currentUser)||"{}");
+let data=JSON.parse(localStorage.getItem("user_"+currentUser)||"{}");
 
-   document.getElementById("paymentBalance").innerText=
-   "₹ "+Number(data.balance||0).toFixed(2);
+document.getElementById("paymentBalance").innerText=
+"₹ "+Number(data.balance||0).toFixed(2);
 
- }else{
+}else{
 
-   payment.classList.add("hidden");
-   dashboard.classList.remove("hidden");
+payment.classList.add("hidden");
+dashboard.classList.remove("hidden");
 
-   if(name==="My"){
-     document.getElementById("profileName").scrollIntoView();
-   }else if(name==="Home"){
-     window.scrollTo(0,0);
-   }else{
-     coming(name);
-   }
+if(name==="My"){
+document.getElementById("profileName").scrollIntoView();
+}else if(name==="Home"){
+window.scrollTo(0,0);
+}else{
+coming(name);
+}
 
- }
+}
+
+document.getElementById("bottomNav").style.display="flex";
 
 }
 
