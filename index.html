@@ -1303,6 +1303,13 @@ page.innerHTML = `
     order.status = "Verification Pending";
 
     localStorage.setItem("currentOrder", JSON.stringify(order));
+ let totalDeposit = Number(localStorage.getItem("totalDeposit") || 0);
+
+totalDeposit += Number(order.amount);
+
+localStorage.setItem("totalDeposit", totalDeposit);
+
+updateDashboardAmount();
 showOrderHistory();
     alert("Voucher Submitted! Payment Verification Pending.");
 }
