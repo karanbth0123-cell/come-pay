@@ -1359,6 +1359,60 @@ function showOrderHistory() {
 function closeDepositPage() {
 document.getElementById("depositPage").classList.add("hidden");
 document.getElementById("dashboard").classList.remove("hidden");
+}function openWalletBind(appName) {
+    document.getElementById("walletPage").classList.add("hidden");
+
+    let page = document.getElementById("depositPage");
+    page.classList.remove("hidden");
+
+    page.innerHTML = `
+    <div class="order-card">
+        <h2>${appName} Wallet</h2>
+
+        <h3>1. Phone → 2. Authorize → 3. Finish</h3>
+
+        <h2>Create ${appName} Wallet</h2>
+        <p>Let's get started!</p>
+
+        <label>Your Phone</label>
+        <input type="tel" placeholder="+91 Enter phone number">
+
+        <button onclick="showDemoAuthorize('${appName}')">
+            Next
+        </button>
+
+        <br><br>
+        <button onclick="closeDepositPage()">Back</button>
+    </div>`;
+}
+
+function showDemoAuthorize(appName) {
+    let page = document.getElementById("depositPage");
+
+    page.innerHTML = `
+    <div class="order-card">
+        <h2>${appName} Demo Verification</h2>
+        <h3>1. Phone → 2. Authorize → 3. Finish</h3>
+
+        <p>Demo verification only. No real OTP is sent or collected.</p>
+
+        <button onclick="showDemoFinish('${appName}')">
+            Continue
+        </button>
+    </div>`;
+}
+
+function showDemoFinish(appName) {
+    let page = document.getElementById("depositPage");
+
+    page.innerHTML = `
+    <div class="order-card">
+        <h2>Verification Result</h2>
+        <p>Wallet Name: My Wallet</p>
+        <p>Payment App: ${appName}</p>
+        <p>Status: Demo Complete</p>
+        <button onclick="closeDepositPage()">Finish</button>
+    </div>`;
 }
 </script>
 </body>
