@@ -1336,7 +1336,14 @@ function showOrderHistory() {
         "Saved UPI ID: " + upi;
 
     alert("UPI ID Saved Successfully!");
-}
+}window.onload = function() {
+    let upi = localStorage.getItem("userUPI");
+
+    if (upi) {
+        document.getElementById("userUPI").value = upi;
+        document.getElementById("savedUPI").innerText = "Saved UPI ID: " + upi;
+    }
+};
 function closeDepositPage() {
 document.getElementById("depositPage").classList.add("hidden");
 document.getElementById("dashboard").classList.remove("hidden");
