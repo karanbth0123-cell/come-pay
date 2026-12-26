@@ -801,13 +801,21 @@ onclick="selectType('Business',this)">Business</button>
 <div id="orderHistory">
     No Order History Yet
 </div>
-<div class="cashback-card">
-
-<div id="savedBankDetails"></div>
 <div class="order-card">
-<h2>Withdraw Money</h2>
-<input id="withdrawAmount" type="number" placeholder="Enter Amount">
-<button onclick="requestWithdraw()">Withdraw</button>
+    <h2>My UPI Details</h2>
+    <input id="userUPI" type="text" placeholder="Enter Your UPI ID">
+    <button onclick="saveUPI()">Save UPI ID</button>
+    <div id="savedUPI"></div>
+</div>
+
+<div class="order-card">
+    <h2>Withdrawal Balance</h2>
+    <h3 id="withdrawBalance">₹0</h3>
+    <p>Withdrawal will be managed by Admin.</p>
+</div>
+
+<div id="withdrawHistory">
+    <h3>Withdrawal History</h3>
 </div>
 <div id="withdrawHistory">
 <h3>Withdrawal History</h3>
