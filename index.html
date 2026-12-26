@@ -1456,7 +1456,14 @@ function showDemoFinish(appName) {
 }
  window.addEventListener("load", function() {
     showSavedWallets();
-});
+});function updateDashboardAmount() {
+    let total = Number(localStorage.getItem("totalDeposit") || 0);
+
+    document.getElementById("totalDeposit").innerText =
+        "₹" + total.toFixed(2);
+}
+
+window.addEventListener("load", updateDashboardAmount);
 </script>
 </body>
 </html>
