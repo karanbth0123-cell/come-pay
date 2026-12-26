@@ -1169,14 +1169,21 @@ function requestWithdraw(){
 }let orderHistory = JSON.parse(localStorage.getItem("orderHistory")) || [];
 
 function buyOrder(amount) {
-    orderHistory.push({
-        amount: amount,
-        date: new Date().toLocaleString()
-    });
-localStorage.setItem("orderHistory", JSON.stringify(orderHistory));
-    alert("Order placed successfully! Amount: ₹" + amount);
+let order = {
+id: "PZ" + Date.now(),
+amount: amount,
+date: new Date().toLocaleString(),
+status: "Pending"
+};
 
-    showOrderHistory();
+orderHistory.push(order);
+
+localStorage.setItem("orderHistory", JSON.stringify(orderHistory));
+
+alert("Order placed successfully!");
+
+showOrderHistory();
+
 }
 
 function showOrderHistory() {
