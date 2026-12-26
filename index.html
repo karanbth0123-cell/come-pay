@@ -1434,7 +1434,8 @@ function showDemoFinish(appName) {
         <button onclick="closeDepositPage()">Finish</button>
     </div>`;
 
-}function showSavedWallets() {
+}
+ function showSavedWallets() {
     let wallets = JSON.parse(
         localStorage.getItem("savedWallets") || "{}"
     );
