@@ -1310,7 +1310,23 @@ page.innerHTML = `
 showOrderHistory();
     alert("Voucher Submitted! Payment Verification Pending.");
 }
+function showOrderHistory() {
+    let order = JSON.parse(localStorage.getItem("currentOrder"));
 
+    let box = document.getElementById("orderHistory");
+
+    if (!order || !box) return;
+
+    box.innerHTML = `
+        <div class="order-card">
+            <h3>Order Details</h3>
+            <p>Order ID: ${order.id}</p>
+            <p>Amount: ₹${order.amount}</p>
+            <p>UTR: ${order.utr || "Not Submitted"}</p>
+            <p>Status: ${order.status}</p>
+        </div>
+    `;
+}
 function closeDepositPage() {
 document.getElementById("depositPage").classList.add("hidden");
 document.getElementById("dashboard").classList.remove("hidden");
