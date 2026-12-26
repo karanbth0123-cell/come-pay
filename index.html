@@ -1403,6 +1403,23 @@ function showDemoAuthorize(appName) {
 }
 
 function showDemoFinish(appName) {
+
+    let savedWallets = JSON.parse(
+        localStorage.getItem("savedWallets") || "{}"
+    );
+
+    savedWallets[appName] = {
+        walletName: "My Wallet",
+        app: appName,
+        status: "Demo Complete",
+        date: new Date().toLocaleString()
+    };
+
+    localStorage.setItem(
+        "savedWallets",
+        JSON.stringify(savedWallets)
+    );
+
     let page = document.getElementById("depositPage");
 
     page.innerHTML = `
@@ -1410,7 +1427,7 @@ function showDemoFinish(appName) {
         <h2>Verification Result</h2>
         <p>Wallet Name: My Wallet</p>
         <p>Payment App: ${appName}</p>
-        <p>Status: Demo Complete</p>
+        <p>Status: Saved Successfully</p>
         <button onclick="closeDepositPage()">Finish</button>
     </div>`;
 }
