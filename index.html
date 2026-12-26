@@ -602,21 +602,23 @@ Detail
 
 </div>
 
+
 <!-- DEPOSIT WITHDRAW -->
 
 <div class="summary">
 
-<div class="deposit" onclick="openPayChoice('Deposit')" style="cursor:pointer;">
+<div class="deposit">
 <h3>⬆ Deposit</h3>
-<h3>₹ 0.00</h3>
+<h3 id="totalDeposit">₹0.00</h3>
 </div>
 
-<div onclick="openPayChoice('Withdraw')" style="cursor:pointer;">
+<div class="withdraw">
 <h3>⬇ Withdrawal</h3>
-<h3>₹ 0.00</h3>
+<h3 id="totalWithdraw">₹0.00</h3>
 </div>
 
 </div>
+
 
 <!-- SHORTCUTS -->
 
@@ -1208,7 +1210,35 @@ function requestWithdraw(){
 
  alert("Withdrawal Request Submitted Successfully!");
 }let orderHistory = JSON.parse(localStorage.getItem("orderHistory")) || [];
+function openDepositPage(){
+    document.getElementById("dashboard").classList.add("hidden");
+    document.getElementById("walletPage").classList.add("hidden");
+    document.getElementById("depositPage").classList.remove("hidden");
 
+    document.getElementById("depositPage").innerHTML = `
+    <div class="order-card">
+        <h2>PAY ZONE Deposit</h2>
+        <label>Enter Amount</label>
+        <input type="number" id="depositAmount" placeholder="Enter Amount">
+        <h3>UPI ID</h3>
+        <p>payzone09@axl</p>
+        <button onclick="makePayment()">Pay Now</button>
+    </div>`;
+}
+
+function openWithdrawalPage(){
+    document.getElementById("dashboard").classList.add("hidden");
+    document.getElementById("walletPage").classList.add("hidden");
+    document.getElementById("depositPage").classList.remove("hidden");
+
+    document.getElementById("depositPage").innerHTML = `
+    <div class="order-card">
+        <h2>Withdrawal</h2>
+        <p>Apna UPI ID add karein.</p>
+        <input type="text" id="withdrawUPI" placeholder="Enter UPI ID">
+        <button onclick="saveWithdrawalUPI()">Save UPI</button>
+    </div>`;
+}
 function buyOrder(amount) {
 let order = {
 id: "PZ" + Date.now(),
