@@ -825,7 +825,17 @@ body:has(.wallet-screen:not(.hidden)) > header{display:none;}
 
 </style>
 </head>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://somxwkxmtagvmjkpnebn.supabase.co";
+const SUPABASE_KEY = sb_publishable_1u-9r6YuyWDGC9s_4WAuuA_JSS8rYLm
+Ye;
 
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+</script>
 <body>
 
 <header>💚 PAY ZONE</header>
