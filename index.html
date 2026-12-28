@@ -1372,66 +1372,61 @@ alert("Wrong OTP");
 
 }
 
-function register(){
+async function register() {
+  let n = document.getElementById("regName").value.trim();
+  let e = document.getElementById("regEmail").value.trim();
+  let p = document.getElementById("regPass").value;
+  let c = document.getElementById("regConfirm").value;
+  let invite = document.getElementById("invite").value.trim();
 
-let n=document.getElementById("regName").value.trim();
-let m=document.getElementById("regMobile").value;
-let p=document.getElementById("regPass").value;
-let c=document.getElementById("regConfirm").value;
-let invite=document.getElementById("invite").value.trim();
+  if (n.length < 3) return alert("Enter User Name");
+  if (!e) return alert("Enter Email");
+  if (p.length < 6) return alert("Password must be at least 6 characters");
+  if (p !== c) return alert("Passwords do not match");
+  if (!invite) return alert("Invite Code is required");
+  if (!document.getElementById("regAgree").checked)
+    return alert("Accept Agreement");
 
-if(n.length<3)return alert("Enter User Name");
-if(!/^[6-9][0-9]{9}$/.test(m))return alert("Enter valid Mobile Number");
-if(!verified)return alert("Verify OTP first");
-if(p.length<6)return alert("Password must be at least 6 characters");
-if(p!==c)return alert("Passwords do not match");
-if(!invite)return alert("Invite Code is required");
-if(!document.getElementById("regAgree").checked)return alert("Accept Agreement");
+  const { data, error } = await supabaseClient.auth.signUp({
+    email: e,
+    password: p,
+    options: {
+      data: {
+        username: n,
+        invite_code: invite
+      }
+    }
+  });
 
-if(localStorage.getItem("user_"+n))
-return alert("Username already exists");
+  if (error) return alert(error.message);
 
-let userID=Math.floor(100000+Math.random()*900000);
-
-let userData={
-mobile:m,
-password:p,
-userID:userID,
-balance:0,
-invite:invite
-};
-
-localStorage.setItem("user_"+n,JSON.stringify(userData));
-
-alert("Registration Successful! Your ID: "+userID);
-verified=false;
-otp="";
-page("login");
+  alert("Registration successful! Please check your email for verification.");
+  page("login");
 }
 
-function login(){
+async function login() {
+  let e = document.getElementById("loginName").value.trim();
+  let p = document.getElementById("loginPass").value;
 
-let n=document.getElementById("loginName").value.trim();
-let p=document.getElementById("loginPass").value;
+  if (!e) return alert("Enter Email");
+  if (!p) return alert("Enter Password");
 
-if(!n)return alert("Enter Username");
-if(!p)return alert("Enter Password");
+  if (!document.getElementById("loginAgree").checked)
+    return alert("Accept Agreement");
 
-if(!document.getElementById("loginAgree").checked)
-return alert("Accept Agreement");
+  const { data, error } = await supabaseClient.auth.signInWithPassword({
+    email: e,
+    password: p
+  });
 
-let saved=localStorage.getItem("user_"+n);
+  if (error) return alert(error.message);
 
-if(!saved)return alert("Account Not Found");
+  currentUser = data.user.email;
 
-let data=JSON.parse(saved);
-
-if(data.password!==p)
-return alert("Wrong Password");
-
-currentUser=n;
-openDashboard(data);
-
+  openDashboard({
+    userID: data.user.id,
+    balance: 0
+  });
 }
 
 function openDashboard(data){
