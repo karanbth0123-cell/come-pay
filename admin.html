@@ -6,13 +6,13 @@
 <title>Pay Zone Admin</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-body{font-family:Arial;background:#f2f4f8;margin:0;padding:20px}
-.box{background:white;padding:18px;margin:12px 0;border-radius:10px;overflow:auto}
-input,button{padding:12px;margin:6px;border-radius:6px;border:1px solid #ccc}
-button{background:#075bd8;color:white;border:0;cursor:pointer}
-table{width:100%;border-collapse:collapse;min-width:400px}
-td,th{padding:10px;border:1px solid #ddd;text-align:left}
-h2{color:#075bd8}
+body{font-family:Arial;background:#f2f4f8;padding:15px}
+.box{background:white;padding:15px;margin:12px 0;border-radius:10px;overflow:auto}
+input,button{padding:11px;margin:5px;border:0;border-radius:6px}
+button{background:#075bd8;color:white}
+.reject{background:#d62828}
+table{width:100%;border-collapse:collapse;min-width:480px}
+td,th{padding:9px;border:1px solid #ddd}
 .hidden{display:none}
 </style>
 </head>
@@ -20,10 +20,8 @@ h2{color:#075bd8}
 
 <div id="login" class="box">
 <h2>PAY ZONE ADMIN</h2>
-<input id="username" placeholder="Username">
-<br>
-<input id="password" type="password" placeholder="Password">
-<br>
+<input id="username" placeholder="Username"><br>
+<input id="password" type="password" placeholder="Password"><br>
 <button onclick="loginAdmin()">LOGIN</button>
 <p id="message"></p>
 </div>
@@ -33,61 +31,35 @@ h2{color:#075bd8}
 <button onclick="loadAll()">REFRESH</button>
 <button onclick="logout()">LOGOUT</button>
 
-<div class="box">
-<h3>Deposit Requests</h3>
-<div id="deposits"></div>
-</div>
-
-<div class="box">
-<h3>Withdrawal Requests</h3>
-<div id="withdrawals"></div>
-</div>
-
-<div class="box">
-<h3>Profiles</h3>
-<div id="profiles"></div>
-</div>
+<div class="box"><h3>Deposit Requests</h3><div id="deposits"></div></div>
+<div class="box"><h3>Withdrawal Requests</h3><div id="withdrawals"></div></div>
+<div class="box"><h3>Profiles</h3><div id="profiles"></div></div>
 </div>
 
 <script>
-const db = window.supabase.createClient(
+const db=window.supabase.createClient(
 "https://somxwkxmtagvmjkpnebn.supabase.co",
 "sb_publishable_1u-9r6YuyWDGC9s_4WAuuA_JSS8rYLm"
 );
 
 async function loginAdmin(){
- const username=document.getElementById("username").value.trim();
- const password=document.getElementById("password").value;
  const msg=document.getElementById("message");
-
- if(username!=="admin"){
-  msg.innerText="Wrong username";
-  return;
+ if(document.getElementById("username").value.trim()!=="admin"){
+  msg.innerText="Wrong username";return;
  }
-
- msg.innerText="Logging in...";
-
  const {data,error}=await db.auth.signInWithPassword({
   email:"karanbth0123@gmail.com",
-  password:password
+  password:document.getElementById("password").value
  });
+ if(error){msg.innerText=error.message;return;}
 
- if(error){
-  msg.innerText=error.message;
-  return;
- }
+ const {data:admin,error:adminError}=await db.from("admins")
+ .select("username").eq("user_id",data.user.id)
+ .eq("username","admin").maybeSingle();
 
- const {data:admin,error:adminError}=await db
-  .from("admins")
-  .select("username")
-  .eq("user_id",data.user.id)
-  .eq("username","admin")
-  .maybeSingle();
-
- if(adminError || !admin){
+ if(adminError||!admin){
   await db.auth.signOut();
-  msg.innerText="Admin permission nahi mili";
-  return;
+  msg.innerText="Admin permission nahi mili";return;
  }
 
  document.getElementById("login").classList.add("hidden");
@@ -95,44 +67,61 @@ async function loginAdmin(){
  loadAll();
 }
 
-function safe(value){
- return String(value ?? "").replace(/[&<>"']/g,c=>({
+function safe(v){
+ return String(v??"").replace(/[&<>"']/g,c=>({
  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
  }[c]));
 }
 
-function showTable(id,rows,columns){
+function requestTable(id,rows,type){
  const area=document.getElementById(id);
- if(!rows || rows.length===0){
-  area.innerText="No records found";
-  return;
- }
- area.innerHTML="<table><tr>"+
- columns.map(c=>"<th>"+safe(c)+"</th>").join("")+
- "</tr>"+
- rows.map(row=>"<tr>"+
- columns.map(c=>"<td>"+safe(row[c])+"</td>").join("")+
- "</tr>").join("")+"</table>";
+ if(!rows||rows.length===0){area.innerText="No records found";return;}
+
+ area.innerHTML="<table><tr><th>ID</th><th>User ID</th><th>Amount</th><th>Status</th><th>Created</th><th>Action</th></tr>"+
+ rows.map(r=>`<tr>
+ <td>${safe(r.id)}</td>
+ <td>${safe(r.user_id)}</td>
+ <td>${safe(r.amount)}</td>
+ <td>${safe(r.status)}</td>
+ <td>${safe(r.created_at)}</td>
+ <td>
+ <button onclick="changeStatus('${type}','${safe(r.id)}','approved')">Approve</button>
+ <button class="reject" onclick="changeStatus('${type}','${safe(r.id)}','rejected')">Reject</button>
+ </td></tr>`).join("")+"</table>";
+}
+
+async function changeStatus(type,id,status){
+ if(!confirm("Is request ko "+status+" karna hai?"))return;
+ const {error}=await db.from(type)
+ .update({status:status}).eq("id",id);
+ if(error){alert("Error: "+error.message);return;}
+ alert("Status updated: "+status);
+ loadAll();
 }
 
 async function loadAll(){
  const d=await db.from("deposit_requests")
-  .select("id,user_id,amount,status,created_at")
-  .order("created_at",{ascending:false});
- showTable("deposits",d.data,d.data?.[0]?Object.keys(d.data[0]):[]);
+ .select("id,user_id,amount,status,created_at")
+ .order("created_at",{ascending:false});
  if(d.error) document.getElementById("deposits").innerText=d.error.message;
+ else requestTable("deposits",d.data,"deposit_requests");
 
  const w=await db.from("withdrawal_requests")
-  .select("id,user_id,amount,status,created_at")
-  .order("created_at",{ascending:false});
- showTable("withdrawals",w.data,w.data?.[0]?Object.keys(w.data[0]):[]);
+ .select("id,user_id,amount,status,created_at")
+ .order("created_at",{ascending:false});
  if(w.error) document.getElementById("withdrawals").innerText=w.error.message;
+ else requestTable("withdrawals",w.data,"withdrawal_requests");
 
  const p=await db.from("profiles")
-  .select("username,mobile,created_at")
-  .order("created_at",{ascending:false});
- showTable("profiles",p.data,["username","mobile","created_at"]);
+ .select("username,mobile,created_at")
+ .order("created_at",{ascending:false});
  if(p.error) document.getElementById("profiles").innerText=p.error.message;
+ else{
+  const area=document.getElementById("profiles");
+  area.innerHTML=p.data.length===0?"No records found":
+  "<table><tr><th>Username</th><th>Mobile</th><th>Created</th></tr>"+
+  p.data.map(r=>`<tr><td>${safe(r.username)}</td><td>${safe(r.mobile)}</td><td>${safe(r.created_at)}</td></tr>`).join("")+"</table>";
+ }
 }
 
 async function logout(){
