@@ -869,13 +869,7 @@ const supabaseClient = window.supabase.createClient(
 <h2>CREATE ACCOUNT</h2>
 
 <input id="regName" placeholder="User Name">
-<input id="regMobile" maxlength="10" placeholder="Mobile Number">
-
-<button onclick="sendOTP()">SEND OTP</button>
-
-<input id="regOTP" maxlength="6" placeholder="Enter OTP">
-
-<button onclick="verifyOTP()">VERIFY OTP</button>
+<input id="regEmail" type="email" placeholder="Email Address">
 
 <input id="regPass" type="password" placeholder="Create Password">
 <input id="regConfirm" type="password" placeholder="Confirm Password">
