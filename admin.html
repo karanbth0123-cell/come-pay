@@ -1,5 +1,4 @@
-<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html><html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -16,27 +15,19 @@ td,th{padding:9px;border:1px solid #ddd}
 .hidden{display:none}
 </style>
 </head>
-<body>
-
-<div id="login" class="box">
+<body><div id="login" class="box">
 <h2>PAY ZONE ADMIN</h2>
 <input id="username" placeholder="Username"><br>
 <input id="password" type="password" placeholder="Password"><br>
 <button onclick="loginAdmin()">LOGIN</button>
 <p id="message"></p>
-</div>
-
-<div id="panel" class="hidden">
+</div><div id="panel" class="hidden">
 <h2>PAY ZONE ADMIN PANEL</h2>
 <button onclick="loadAll()">REFRESH</button>
-<button onclick="logout()">LOGOUT</button>
-
-<div class="box"><h3>Deposit Requests</h3><div id="deposits"></div></div>
+<button onclick="logout()">LOGOUT</button><div class="box"><h3>Deposit Requests</h3><div id="deposits"></div></div>
 <div class="box"><h3>Withdrawal Requests</h3><div id="withdrawals"></div></div>
 <div class="box"><h3>Profiles</h3><div id="profiles"></div></div>
-</div>
-
-<script>
+</div><script>
 const db=window.supabase.createClient(
 "https://somxwkxmtagvmjkpnebn.supabase.co",
 "sb_publishable_1u-9r6YuyWDGC9s_4WAuuA_JSS8rYLm"
@@ -113,14 +104,21 @@ async function loadAll(){
  else requestTable("withdrawals",w.data,"withdrawal_requests");
 
  const p=await db.from("profiles")
- .select("username,mobile,created_at")
+ .select("username,mobile,email,created_at")
  .order("created_at",{ascending:false});
- if(p.error) document.getElementById("profiles").innerText=p.error.message;
- else{
+
+ if(p.error){
+  document.getElementById("profiles").innerText=p.error.message;
+ }else{
   const area=document.getElementById("profiles");
   area.innerHTML=p.data.length===0?"No records found":
-  "<table><tr><th>Username</th><th>Mobile</th><th>Created</th></tr>"+
-  p.data.map(r=>`<tr><td>${safe(r.username)}</td><td>${safe(r.mobile)}</td><td>${safe(r.created_at)}</td></tr>`).join("")+"</table>";
+  "<table><tr><th>Username</th><th>Mobile</th><th>Email</th><th>Created</th></tr>"+
+  p.data.map(r=>`<tr>
+  <td>${safe(r.username)}</td>
+  <td>${safe(r.mobile)}</td>
+  <td>${safe(r.email)}</td>
+  <td>${safe(r.created_at)}</td>
+  </tr>`).join("")+"</table>";
  }
 }
 
@@ -128,6 +126,5 @@ async function logout(){
  await db.auth.signOut();
  location.reload();
 }
-</script>
-</body>
+</script></body>
 </html>
