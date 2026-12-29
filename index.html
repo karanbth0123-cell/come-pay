@@ -1404,23 +1404,34 @@ async function register() {
 }
 
 async function login() {
-  let e = document.getElementById("loginName").value.trim();
-  let p = document.getElementById("loginPass").value;
+  const username = document.getElementById("loginName").value.trim();
+  const password = document.getElementById("loginPass").value;
 
-  if (!e) return alert("Enter Email");
-  if (!p) return alert("Enter Password");
+  if (!username) return alert("Enter Username");
+  if (!password) return alert("Enter Password");
 
   if (!document.getElementById("loginAgree").checked)
     return alert("Accept Agreement");
 
-  const { data, error } = await supabaseClient.auth.signInWithPassword({
-    email: e,
-    password: p
-  });
+  const { data: profile, error: profileError } =
+    await supabaseClient
+      .from("profiles")
+      .select("email")
+      .eq("username", username)
+      .single();
+
+  if (profileError || !profile || !profile.email)
+    return alert("Username not found");
+
+  const { data, error } =
+    await supabaseClient.auth.signInWithPassword({
+      email: profile.email,
+      password: password
+    });
 
   if (error) return alert(error.message);
 
-  currentUser = data.user.email;
+  currentUser = username;
 
   openDashboard({
     userID: data.user.id,
