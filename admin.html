@@ -111,17 +111,24 @@ async function loadAll(){
  if(p.error){
   document.getElementById("profiles").innerText=p.error.message;
  }else{
-  const area=document.getElementById("profiles");
-  area.innerHTML=p.data.length===0?"No records found":
-  "<table><tr><th>ID</th><th>Username</th><th>Mobile</th><th>Email</th><th>Created</th></tr>"+
-  p.data.map(r=>`<tr>
-  <td>${safe(r.id)}</td>
-  <td>${safe(r.username)}</td>
-  <td>${safe(r.mobile)}</td>
-  <td>${safe(r.email)}</td>
-  <td>${safe(r.created_at)}</td>
-  </tr>`).join("")+"</table>";
- }
+  const p=await db.from("profiles")
+ .select("id,username,mobile,email,created_at")
+ .order("created_at",{ascending:false});
+
+if(p.error){
+ document.getElementById("profiles").innerText=p.error.message;
+}else{
+ const area=document.getElementById("profiles");
+
+ area.innerHTML=p.data.length===0?"No records found":
+ "<table><tr><th>ID</th><th>Username</th><th>Mobile</th><th>Email</th><th>Created</th></tr>"+
+ p.data.map(r=>`<tr>
+ <td>${safe(r.id)}</td>
+ <td>${safe(r.username)}</td>
+ <td>${safe(r.mobile)}</td>
+ <td>${safe(r.email)}</td>
+ <td>${safe(r.created_at)}</td>
+ </tr>`).join("")+"</table>";
 }
 
 async function logout(){
