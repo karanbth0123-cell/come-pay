@@ -71,6 +71,7 @@ function requestTable(id,rows,type){
  area.innerHTML="<table><tr><th>ID</th><th>User ID</th><th>Amount</th><th>Status</th><th>Created</th><th>Action</th></tr>"+
  rows.map(r=>`<tr>
  <td>${safe(r.id)}</td>
+ <td>${safe(r.id)}</td>
  <td>${safe(r.user_id)}</td>
  <td>${safe(r.amount)}</td>
  <td>${safe(r.status)}</td>
@@ -104,7 +105,7 @@ async function loadAll(){
  else requestTable("withdrawals",w.data,"withdrawal_requests");
 
  const p=await db.from("profiles")
- .select("username,mobile,email,created_at")
+ .select("id,username,mobile,email,created_at")
  .order("created_at",{ascending:false});
 
  if(p.error){
@@ -112,7 +113,7 @@ async function loadAll(){
  }else{
   const area=document.getElementById("profiles");
   area.innerHTML=p.data.length===0?"No records found":
-  "<table><tr><th>Username</th><th>Mobile</th><th>Email</th><th>Created</th></tr>"+
+  "<table><tr><th>ID</th><th>Username</th><th>Mobile</th><th>Email</th><th>Created</th></tr>"+
   p.data.map(r=>`<tr>
   <td>${safe(r.username)}</td>
   <td>${safe(r.mobile)}</td>
