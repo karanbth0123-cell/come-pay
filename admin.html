@@ -115,6 +115,7 @@ async function loadAll(){
   area.innerHTML=p.data.length===0?"No records found":
   "<table><tr><th>ID</th><th>Username</th><th>Mobile</th><th>Email</th><th>Created</th></tr>"+
   p.data.map(r=>`<tr>
+  <td>${safe(r.id)}</td>
   <td>${safe(r.username)}</td>
   <td>${safe(r.mobile)}</td>
   <td>${safe(r.email)}</td>
