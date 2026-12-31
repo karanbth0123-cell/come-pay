@@ -1,0 +1,12 @@
+{
+  "id": "/come-pay/",
+  "name": "Pay Zone",
+  "short_name": "Pay Zone",
+  "description": "Pay Zone Web Application",
+  "start_url": "/come-pay/",
+  "scope": "/come-pay/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#078b50",
+  "orientation": "portrait"
+}
