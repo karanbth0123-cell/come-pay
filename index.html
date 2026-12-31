@@ -2193,5 +2193,15 @@ window.addEventListener("load", function() {
   
     window.scrollTo(0,0);  
 });  
-</script>  </body>  
+</script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/come-pay/sw.js");
+  });
+}
+</script>
+
+</body>
 </html>
