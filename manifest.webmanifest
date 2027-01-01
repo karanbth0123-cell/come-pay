@@ -20,5 +20,13 @@
       "sizes": "512x512",
       "type": "image/png"
     }
+  ],
+  "screenshots": [
+    {
+      "src": "/come-pay/Screenshot_20270101-122438.Chrome.png",
+      "sizes": "691x1536",
+      "type": "image/png",
+      "form_factor": "narrow"
+    }
   ]
 }
