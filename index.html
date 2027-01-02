@@ -1819,7 +1819,7 @@ async function login() {
 
   try {
     const { data, error } = await supabaseClient.functions.invoke(
-      "username-login",
+      "smart-service",
       {
         body: { username, password }
       }
