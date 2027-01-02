@@ -1806,41 +1806,48 @@ async function register() {
   page("login");  
 }  
   
-async function login() {  
-  const username = document.getElementById("loginName").value.trim();  
-  const password = document.getElementById("loginPass").value;  
-  
-  if (!username) return alert("Enter Username");  
-  if (!password) return alert("Enter Password");  
-  
-  if (!document.getElementById("loginAgree").checked)  
-    return alert("Accept Agreement");  
-  
-  const { data: profile, error: profileError } =  
-    await supabaseClient  
-      .from("profiles")  
-      .select("email")  
-      .eq("username", username)  
-      .single();  
-  
-  if (profileError || !profile || !profile.email)  
-    return alert("Username not found");  
-  
-  const { data, error } =  
-    await supabaseClient.auth.signInWithPassword({  
-      email: profile.email,  
-      password: password  
-    });  
-  
-  if (error) return alert(error.message);  
-  
-  currentUser = username;  
-  
-  openDashboard({  
-    userID: data.user.id,  
-    balance: 0  
-  });  
-}  
+async function login() {
+  const username = document.getElementById("loginName").value.trim();
+  const password = document.getElementById("loginPass").value;
+
+  if (!username) return alert("Enter Username");
+  if (!password) return alert("Enter Password");
+
+  if (!document.getElementById("loginAgree").checked) {
+    return alert("Accept Agreement");
+  }
+
+  try {
+    const { data, error } = await supabaseClient.functions.invoke(
+      "username-login",
+      {
+        body: { username, password }
+      }
+    );
+
+    if (error || !data?.session) {
+      return alert("Invalid Username or Password");
+    }
+
+    const { data: result, error: sessionError } =
+      await supabaseClient.auth.setSession({
+        access_token: data.session.access_token,
+        refresh_token: data.session.refresh_token
+      });
+
+    if (sessionError) return alert(sessionError.message);
+
+    currentUser = username;
+
+    openDashboard({
+      userID: result.user.id,
+      balance: 0
+    });
+
+  } catch (err) {
+    alert("Login failed. Please try again.");
+  }
+}
   
 // Create a stable 5-digit public ID for display only.  
 // The full Supabase user UUID remains unchanged for authentication and database access.  
